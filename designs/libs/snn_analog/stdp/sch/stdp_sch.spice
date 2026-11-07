@@ -1,0 +1,11 @@
+** sch_path: /foss/designs/libs/snn_analog/stdp/sch/stdp_sm.sch
+.subckt stdp vdd vss i_post vpre nvpre nvpost vpost TE BE
+*.PININFO vdd:B vss:B vpre:B nvpre:B nvpost:B vpost:B i_post:B TE:B BE:B
+XM1 BE vpost vss vss sky130_fd_pr__nfet_01v8 L=0.15 W=0.5 nf=1
+XM2 TE vpre vss vss sky130_fd_pr__nfet_01v8 L=0.15 W=0.5 nf=1
+XM3 BE nvpre net2 vdd sky130_fd_pr__pfet_01v8 L=0.15 W=1 nf=1
+XM4 TE nvpost net2 vdd sky130_fd_pr__pfet_01v8 L=0.15 W=1 nf=1
+XM5 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=1 nf=1
+XM6 net1 net2 vdd vdd sky130_fd_pr__pfet_01v8 L=0.15 W=0.5 nf=1
+XM7 i_post net2 net1 vdd sky130_fd_pr__pfet_01v8 L=0.15 W=0.5 nf=1
+.ends

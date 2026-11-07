@@ -48,29 +48,31 @@ logy=0
 hilight_wave=1
 color=4
 node="\\"memristancia;x1.be x1.te - i(v.x1.vmeas) /\\""}
-N -50 -10 10 -10 {lab=vpost}
-N -50 10 10 10 {lab=nvpost}
-N -50 30 -20 30 {lab=#net1}
-N -20 30 -20 90 {lab=#net1}
-N 140 0 170 0 {lab=#net2}
-N -530 -95 -530 -65 {lab=Vdd}
-N -530 65 -530 85 {lab=GND}
-N 170 -0 210 -0 {lab=#net2}
-N 210 -5 210 -0 {lab=#net2}
-N -470 -10 -350 -10 {lab=vpre1}
+N -50 -10 10 -10 {lab=#net1}
+N -50 30 -20 30 {lab=#net2}
+N -20 30 -20 90 {lab=#net2}
+N -520 -95 -520 -65 {lab=Vdd}
 N -470 10 -350 10 {lab=nvpre1}
 N -775 -10 -775 -0 {lab=#net3}
 N -775 0 -600 0 {lab=#net3}
 N -775 -90 -775 -70 {lab=Vdd}
-C {libs/snn_analog/stdp/sch/stdp.sym} -200 30 0 0 {name=x1}
-C {libs/snn_analog/lif/sch/neurona.sym} 10 20 0 1 {name=x3}
+N -480 -20 -410 -20 {lab=vpre1}
+N -410 -20 -410 -10 {lab=vpre1}
+N -410 -10 -350 -10 {lab=vpre1}
+N -480 30 -470 30 {lab=nvpre1}
+N -470 10 -470 30 {lab=nvpre1}
+N -520 70 -520 90 {lab=0}
+N -50 10 10 10 {lab=nvpost}
+N 10 10 10 40 {lab=nvpost}
+N 150 10 210 10 {lab=#net4}
+C {libs/snn_analog/lif/sch/neurona.sym} 10 10 0 1 {name=x3}
 C {vsource.sym} -935 -130 0 0 {name=V1 value=1.8 savecurrent=false}
 C {gnd.sym} -935 -100 0 0 {name=l2 lab=GND}
-C {gnd.sym} -190 110 0 0 {name=l8 lab=GND}
-C {gnd.sym} 70 60 0 0 {name=l9 lab=GND}
+C {gnd.sym} -200 100 0 0 {name=l8 lab=GND}
+C {gnd.sym} 50 80 0 0 {name=l9 lab=GND}
 C {vdd.sym} -935 -160 0 0 {name=l1 lab=VDD}
-C {vdd.sym} -190 -50 0 0 {name=l5 lab=VDD}
-C {vdd.sym} 70 -70 0 0 {name=l6 lab=VDD}
+C {vdd.sym} -200 -60 0 0 {name=l5 lab=VDD}
+C {vdd.sym} 50 -50 0 0 {name=l6 lab=VDD}
 C {sky130_fd_pr/corner.sym} -915 -350 0 0 {name=CORNER only_toplevel=false corner=tt}
 C {code_shown.sym} -755 -345 0 0 {name=spice only_toplevel=false value=".tran 0.1u 200u
 .control
@@ -93,22 +95,23 @@ value="
 .endc
 "
 spice_ignore=false}
-C {lab_pin.sym} -10 -10 0 0 {name=p7 sig_type=std_logic lab=vpost}
-C {lab_pin.sym} -20 10 0 0 {name=p8 sig_type=std_logic lab=nvpost}
+C {lab_pin.sym} -20 -10 0 0 {name=p7 sig_type=std_logic lab=vpost}
+C {lab_pin.sym} -10 10 0 0 {name=p8 sig_type=std_logic lab=nvpost}
 C {devices/launcher.sym} 255 135 0 0 {name=h17 
 descr="Load waves" 
 tclcommand="
 xschem raw_read $netlist_dir/[file tail [file rootname [xschem get current_name]]].raw tran
 "
 }
-C {lab_pin.sym} -530 -95 0 0 {name=p12 sig_type=std_logic lab=Vdd}
-C {gnd.sym} -530 85 0 0 {name=l17 lab=GND}
+C {lab_pin.sym} -520 -95 0 0 {name=p12 sig_type=std_logic lab=Vdd}
 C {lab_pin.sym} -395 -10 1 0 {name=p13 sig_type=std_logic lab=vpre1}
 C {lab_pin.sym} -395 10 3 0 {name=p14 sig_type=std_logic lab=nvpre1}
-C {libs/snn_analog/lif/sch/neurona.sym} -470 20 0 0 {name=x6}
+C {libs/snn_analog/lif/sch/neurona.sym} -480 0 0 0 {name=x6}
 C {isource.sym} -775 -40 0 0 {name=I0 value="PWL( 0 280n 99u 280n 100u 0)"}
 C {lab_pin.sym} -775 -90 0 0 {name=p1 sig_type=std_logic lab=Vdd}
-C {isource.sym} 210 -35 0 0 {name=I1 value="PWL(0 0 99u 0 100u 280n)"}
-C {vdd.sym} 210 -65 0 0 {name=l3 lab=VDD}
 C {ammeter.sym} -20 120 0 0 {name=Vmeas savecurrent=true spice_ignore=0}
 C {gnd.sym} -20 150 0 0 {name=l4 lab=GND}
+C {gnd.sym} -520 90 0 0 {name=l7 lab=0}
+C {isource.sym} 210 -20 0 0 {name=I1 value="PWL( 0 0 99u 0 100u 280n)"}
+C {vdd.sym} 210 -50 0 0 {name=l3 lab=VDD}
+C {libs/snn_analog/stdp/sch/stdp.sym} -200 30 0 0 {name=x1}
