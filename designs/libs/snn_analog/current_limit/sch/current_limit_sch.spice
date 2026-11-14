@@ -1,0 +1,7 @@
+** sch_path: /foss/designs/libs/snn_analog/current_limit/sch/current_limit.sch
+.subckt current_limit vdd vss ifwd i_sum
+*.PININFO i_sum:B vss:B ifwd:B vdd:B
+XM3 vss vss vss vss sky130_fd_pr__nfet_01v8 L=0.15 W=0.5 nf=1
+XM1 net1 net1 i_sum vdd sky130_fd_pr__pfet_01v8 L=5 W=0.5 nf=1
+XM2 ifwd ifwd net1 vdd sky130_fd_pr__pfet_01v8 L=5 W=0.5 nf=1
+.ends

@@ -1,0 +1,33 @@
+* NGSPICE file created from topcell.ext - technology: sky130A
+
+* Black-box entry subcircuit for layer_input abstract view
+.subckt layer_input Iext1 Iext2 Iext3 Iext4 nvout_1 nvout_2 nvout_3 nvout_4 vdd vout_1
++ vout_2 vout_3 vout_4 vss
+.ends
+
+* Black-box entry subcircuit for layer_output abstract view
+.subckt layer_output Iext1 Iext2 nvout_1 nvout_2 vdd vout_1 vout_2 vss
+.ends
+
+* Black-box entry subcircuit for encoder abstract view
+.subckt encoder Vdd Vss Vin Vin_neg Iex_1_i Iex_2_i Iex_3_i Iex_4_i
+.ends
+
+* Black-box entry subcircuit for stdp_4x2 abstract view
+.subckt stdp_4x2 i_post1 i_post2 nvpost1 nvpost2 nvpre1 nvpre2 nvpre3 nvpre4 vdd vpost1
++ vpost2 vpre1 vpre2 vpre3 vpre4 vss
+.ends
+
+.subckt topcell Vin Vin_neg vdd vpost1 vpost2 vpre1 vpre2 vss
+Xu_layer_input u_encoder/Iex_1_i u_encoder/Iex_2_i u_encoder/Iex_3_i u_encoder/Iex_4_i
++ u_stdp_4x2/nvpre1 u_stdp_4x2/nvpre2 u_stdp_4x2/nvpre3 u_stdp_4x2/nvpre4 vdd vpre1
++ vpre2 u_stdp_4x2/vpre3 u_stdp_4x2/vpre4 vss layer_input
+Xu_layer_output u_stdp_4x2/i_post1 u_stdp_4x2/i_post2 u_stdp_4x2/nvpost1 u_stdp_4x2/nvpost2
++ vdd vpost1 vpost2 vss layer_output
+Xu_encoder vdd vss Vin Vin_neg u_encoder/Iex_1_i u_encoder/Iex_2_i u_encoder/Iex_3_i
++ u_encoder/Iex_4_i encoder
+Xu_stdp_4x2 u_stdp_4x2/i_post1 u_stdp_4x2/i_post2 u_stdp_4x2/nvpost1 u_stdp_4x2/nvpost2
++ u_stdp_4x2/nvpre1 u_stdp_4x2/nvpre2 u_stdp_4x2/nvpre3 u_stdp_4x2/nvpre4 vdd vpost1
++ vpost2 vpre1 vpre2 u_stdp_4x2/vpre3 u_stdp_4x2/vpre4 vss stdp_4x2
+.ends
+

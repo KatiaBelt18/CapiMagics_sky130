@@ -1,0 +1,386 @@
+*SPEF "ieee 1481-1999"
+*DESIGN "topcell"
+*DATE "21:06:33 Friday November 13, 2026"
+*VENDOR "The OpenROAD Project"
+*PROGRAM "OpenROAD"
+*VERSION "26Q1-1024-gdcf36133a"
+*DESIGN_FLOW "NAME_SCOPE LOCAL" "PIN_CAP NONE"
+*DIVIDER /
+*DELIMITER :
+*BUS_DELIMITER []
+*T_UNIT 1 NS
+*C_UNIT 1 PF
+*R_UNIT 1 OHM
+*L_UNIT 1 HENRY
+
+*NAME_MAP
+*1 Vin
+*2 Vin_neg
+*4 vpost1
+*5 vpost2
+*6 vpre1
+*7 vpre2
+*9 ifwd1_net
+*10 ifwd2_net
+*11 net3
+*12 net4
+*13 net5
+*14 net6
+*15 nvpost1_net
+*16 nvpost2_net
+*17 nvpre1_int
+*18 nvpre2_int
+*19 nvpre3_int
+*20 nvpre4_int
+*21 vpre3_int
+*22 vpre4_int
+*23 u_encoder
+*24 u_layer_input
+*25 u_layer_output
+*26 u_stdp_4x2
+
+*PORTS
+Vin I
+Vin_neg I
+vpost1 O
+vpost2 O
+vpre1 O
+vpre2 O
+
+*D_NET *1 0.0223116
+*CONN
+*P Vin I
+*I *23:Vin I *D encoder
+*CAP
+1 Vin 0.00457646
+2 *23:Vin 0.000999099
+3 *1:18 0.00657936
+4 *1:16 0.0101567
+5 *23:Vin *26:nvpre2 0
+6 *23:Vin *26:vpre2 0
+7 *1:16 vpost1 0
+8 *1:18 *26:nvpre3 0
+9 *1:18 *20:14 0
+10 *1:18 *22:14 0
+*RES
+1 Vin *1:16 12.5754 
+2 *1:16 *1:18 99.045 
+3 *1:18 *23:Vin 3.25213 
+*END
+
+*D_NET *2 0.0326731
+*CONN
+*P Vin_neg I
+*I *23:Vin_neg I *D encoder
+*CAP
+1 Vin_neg 0.0123977
+2 *23:Vin_neg 0.0123977
+3 *23:Vin_neg vpre1 0.000438159
+4 *23:Vin_neg vpre2 0.00204666
+5 *23:Vin_neg *23:Iex_1_i 0.00157802
+6 *23:Vin_neg *23:Iex_2_i 0.00200562
+7 *23:Vin_neg *23:Iex_3_i 0.00180922
+8 *23:Vin_neg *23:Iex_4_i 0
+*RES
+1 Vin_neg *23:Vin_neg 49.9889 
+*END
+
+*D_NET *4 0.0176404
+*CONN
+*P vpost1 O
+*I *26:vpost1 I *D stdp_4x2
+*I *25:vout_1 O *D layer_output
+*CAP
+1 vpost1 0.00280373
+2 *26:vpost1 0.00526336
+3 *25:vout_1 0.000116546
+4 *4:12 0.00818363
+5 vpost1 *14:14 0.00127313
+6 *26:vpost1 *26:nvpost1 0
+7 *1:16 vpost1 0
+*RES
+1 *25:vout_1 *4:12 2.6375 
+2 *4:12 vpost1 19.672 
+3 *4:12 *26:vpost1 18.1406 
+*END
+
+*D_NET *5 0.0144109
+*CONN
+*P vpost2 O
+*I *26:vpost2 I *D stdp_4x2
+*I *25:vout_2 O *D layer_output
+*CAP
+1 vpost2 0.000592778
+2 *26:vpost2 0.00481616
+3 *25:vout_2 0.000548003
+4 *5:10 0.00595694
+5 *26:vpost2 *26:nvpost2 0.0013764
+6 *26:vpost2 *10:24 0.000474633
+7 *26:vpost2 *16:10 0.000646022
+*RES
+1 *25:vout_2 *5:10 3.40237 
+2 *5:10 vpost2 10.3925 
+3 *5:10 *26:vpost2 16.6713 
+*END
+
+*D_NET *6 0.0233035
+*CONN
+*P vpre1 O
+*I *26:vpre1 I *D stdp_4x2
+*I *24:vout_1 O *D layer_input
+*CAP
+1 vpre1 0.0063588
+2 *26:vpre1 0.00380169
+3 *24:vout_1 0.0101605
+4 vpre1 vpre2 0.00131983
+5 vpre1 *23:Iex_1_i 0.000262971
+6 vpre1 *23:Iex_3_i 1.05885e-05
+7 *26:vpre1 *23:Iex_1_i 0.000950993
+8 *26:vpre1 *23:Iex_3_i 0
+9 *23:Vin_neg vpre1 0.000438159
+*RES
+1 *24:vout_1 vpre1 28.5326 
+2 *24:vout_1 *26:vpre1 17.8734 
+*END
+
+*D_NET *7 0.0243997
+*CONN
+*P vpre2 O
+*I *26:vpre2 I *D stdp_4x2
+*I *24:vout_2 O *D layer_input
+*CAP
+1 vpre2 0.00513919
+2 *26:vpre2 0.00307084
+3 *24:vout_2 0.00113971
+4 *7:14 0.00934974
+5 vpre2 *23:Iex_1_i 0.000897322
+6 *26:vpre2 *23:Iex_4_i 0.000744084
+7 *7:14 *26:nvpre1 4.13545e-05
+8 *7:14 *26:nvpre2 0.000650984
+9 vpre1 vpre2 0.00131983
+10 *23:Vin *26:vpre2 0
+11 *23:Vin_neg vpre2 0.00204666
+*RES
+1 *24:vout_2 *7:14 19.6171 
+2 *7:14 vpre2 6.19568 
+3 *7:14 *26:vpre2 10.3208 
+*END
+
+*D_NET *9 0.0141266
+*CONN
+*I *25:Iext1 I *D layer_output
+*I *26:i_post1 O *D stdp_4x2
+*CAP
+1 *25:Iext1 0.00595792
+2 *26:i_post1 0.00595792
+3 *25:Iext1 *26:nvpost1 0.00127606
+4 *25:Iext1 *10:24 0.000934667
+*RES
+1 *26:i_post1 *25:Iext1 49.0207 
+*END
+
+*D_NET *10 0.0129037
+*CONN
+*I *25:Iext2 I *D layer_output
+*I *26:i_post2 O *D stdp_4x2
+*CAP
+1 *25:Iext2 0.000797345
+2 *26:i_post2 0.00487476
+3 *10:24 0.0056721
+4 *10:24 *26:nvpost2 0.000150149
+5 *25:Iext1 *10:24 0.000934667
+6 *26:vpost2 *10:24 0.000474633
+*RES
+1 *26:i_post2 *10:24 37.5305 
+2 *10:24 *25:Iext2 14.2875 
+*END
+
+*D_NET *11 0.0168063
+*CONN
+*I *23:Iex_1_i I *D encoder
+*I *24:Iext1 I *D layer_input
+*CAP
+1 *23:Iex_1_i 0.0054432
+2 *24:Iext1 0.0054432
+3 *23:Iex_1_i *23:Iex_3_i 0.00123868
+4 *23:Iex_1_i *12:20 0.000991915
+5 vpre1 *23:Iex_1_i 0.000262971
+6 vpre2 *23:Iex_1_i 0.000897322
+7 *23:Vin_neg *23:Iex_1_i 0.00157802
+8 *26:vpre1 *23:Iex_1_i 0.000950993
+*RES
+1 *24:Iext1 *23:Iex_1_i 43.1281 
+*END
+
+*D_NET *12 0.0227619
+*CONN
+*I *23:Iex_2_i I *D encoder
+*I *24:Iext2 I *D layer_input
+*CAP
+1 *23:Iex_2_i 0.00593226
+2 *24:Iext2 0.00180913
+3 *12:20 0.0077414
+4 *23:Iex_2_i *23:Iex_3_i 0.000509788
+5 *12:20 *13:8 0.00377181
+6 *23:Vin_neg *23:Iex_2_i 0.00200562
+7 *23:Iex_1_i *12:20 0.000991915
+*RES
+1 *24:Iext2 *12:20 49.5047 
+2 *12:20 *23:Iex_2_i 42.7734 
+*END
+
+*D_NET *13 0.0280004
+*CONN
+*I *23:Iex_3_i I *D encoder
+*I *24:Iext3 I *D layer_input
+*CAP
+1 *23:Iex_3_i 0.00641012
+2 *24:Iext3 7.89038e-05
+3 *13:8 0.0102513
+4 *13:6 0.00392004
+5 vpre1 *23:Iex_3_i 1.05885e-05
+6 *23:Vin_neg *23:Iex_3_i 0.00180922
+7 *23:Iex_1_i *23:Iex_3_i 0.00123868
+8 *23:Iex_2_i *23:Iex_3_i 0.000509788
+9 *26:vpre1 *23:Iex_3_i 0
+10 *12:20 *13:8 0.00377181
+*RES
+1 *24:Iext3 *13:6 1.4325 
+2 *13:6 *13:8 85.53 
+3 *13:8 *23:Iex_3_i 44.309 
+*END
+
+*D_NET *14 0.0267515
+*CONN
+*I *23:Iex_4_i I *D encoder
+*I *24:Iext4 I *D layer_input
+*CAP
+1 *23:Iex_4_i 0.000841281
+2 *24:Iext4 0.00528051
+3 *14:16 0.00708661
+4 *14:14 0.0115258
+5 vpost1 *14:14 0.00127313
+6 *23:Vin_neg *23:Iex_4_i 0
+7 *26:vpre2 *23:Iex_4_i 0.000744084
+*RES
+1 *24:Iext4 *14:14 33.873 
+2 *14:14 *14:16 110.775 
+3 *14:16 *23:Iex_4_i 9.14923 
+*END
+
+*D_NET *15 0.0146159
+*CONN
+*I *26:nvpost1 I *D stdp_4x2
+*I *25:nvout_1 O *D layer_output
+*CAP
+1 *26:nvpost1 0.00666992
+2 *25:nvout_1 0.00666992
+3 *25:Iext1 *26:nvpost1 0.00127606
+4 *26:vpost1 *26:nvpost1 0
+*RES
+1 *25:nvout_1 *26:nvpost1 29.9337 
+*END
+
+*D_NET *16 0.0085247
+*CONN
+*I *26:nvpost2 I *D stdp_4x2
+*I *25:nvout_2 O *D layer_output
+*CAP
+1 *26:nvpost2 0.00226408
+2 *25:nvout_2 0.000911981
+3 *16:10 0.00317606
+4 *26:vpost2 *26:nvpost2 0.0013764
+5 *26:vpost2 *16:10 0.000646022
+6 *10:24 *26:nvpost2 0.000150149
+*RES
+1 *25:nvout_2 *16:10 16.5675 
+2 *16:10 *26:nvpost2 39.8499 
+*END
+
+*D_NET *17 0.00929768
+*CONN
+*I *26:nvpre1 I *D stdp_4x2
+*I *24:nvout_1 O *D layer_input
+*CAP
+1 *26:nvpre1 0.00462816
+2 *24:nvout_1 0.00462816
+3 *7:14 *26:nvpre1 4.13545e-05
+*RES
+1 *24:nvout_1 *26:nvpre1 22.6289 
+*END
+
+*D_NET *18 0.0106885
+*CONN
+*I *26:nvpre2 I *D stdp_4x2
+*I *24:nvout_2 O *D layer_input
+*CAP
+1 *26:nvpre2 0.00461011
+2 *24:nvout_2 0.00461011
+3 *26:nvpre2 *26:vpre3 0.000817294
+4 *23:Vin *26:nvpre2 0
+5 *7:14 *26:nvpre2 0.000650984
+*RES
+1 *24:nvout_2 *26:nvpre2 36.4174 
+*END
+
+*D_NET *19 0.0132242
+*CONN
+*I *26:nvpre3 I *D stdp_4x2
+*I *24:nvout_3 O *D layer_input
+*CAP
+1 *26:nvpre3 0.00398454
+2 *24:nvout_3 0.00398454
+3 *26:nvpre3 *26:vpre3 0.000542975
+4 *26:nvpre3 *26:vpre4 0.00241774
+5 *26:nvpre3 *22:14 0.0022944
+6 *1:18 *26:nvpre3 0
+*RES
+1 *24:nvout_3 *26:nvpre3 48.8709 
+*END
+
+*D_NET *20 0.0139311
+*CONN
+*I *26:nvpre4 I *D stdp_4x2
+*I *24:nvout_4 O *D layer_input
+*CAP
+1 *26:nvpre4 0.00356981
+2 *24:nvout_4 0.000430046
+3 *20:14 0.00531983
+4 *20:10 0.00218007
+5 *20:14 *22:14 0.00243139
+6 *1:18 *20:14 0
+*RES
+1 *24:nvout_4 *20:10 7.8075 
+2 *20:10 *20:14 43.835 
+3 *20:14 *26:nvpre4 11.4086 
+*END
+
+*D_NET *21 0.011126
+*CONN
+*I *26:vpre3 I *D stdp_4x2
+*I *24:vout_3 O *D layer_input
+*CAP
+1 *26:vpre3 0.00488286
+2 *24:vout_3 0.00488286
+3 *26:nvpre2 *26:vpre3 0.000817294
+4 *26:nvpre3 *26:vpre3 0.000542975
+*RES
+1 *24:vout_3 *26:vpre3 41.9224 
+*END
+
+*D_NET *22 0.0148731
+*CONN
+*I *26:vpre4 I *D stdp_4x2
+*I *24:vout_4 O *D layer_input
+*CAP
+1 *26:vpre4 0.0026146
+2 *24:vout_4 0.00125019
+3 *22:14 0.00386479
+4 *26:nvpre3 *26:vpre4 0.00241774
+5 *26:nvpre3 *22:14 0.0022944
+6 *1:18 *22:14 0
+7 *20:14 *22:14 0.00243139
+*RES
+1 *24:vout_4 *22:14 44.4125 
+2 *22:14 *26:vpre4 11.4668 
+*END

@@ -1,8 +1,6 @@
 module stdp_4x2 (
-    inout  avdd,
-    inout  avss,
-    inout  A,
-    inout  B,
+    inout  vdd,
+    inout  vss,
         
     input  nvpre1,
     input  vpre1,
@@ -18,146 +16,121 @@ module stdp_4x2 (
     input  vpost2,
     input  nvpost2,
 
-    output ifwd1,
-    output ifwd2,
-    inout  vw11,
-    inout  vw42
+    output i_post1,
+    output i_post2
 );
 
     wire net7, net8;
 
-    // ---- Bloques de limitacion de corriente ----
-    Current_limit x9 (
-        .i_SUM (net7),
-        .avdd  (avdd),
-        .ifwd  (ifwd1)
-    );
-
-    Current_limit x10 (
-        .i_SUM (net8),
-        .avdd  (avdd),
-        .ifwd  (ifwd2)
-    );
-
     // ---- Arreglo de sinapsis STDP 4x2 ----
     stdp x1 (
-        .avdd    (avdd),
-        .avss    (avss),
+        .vdd    (vdd),
+        .vss    (vss),
         .nvpre   (nvpre1),
         .nvpost  (nvpost1),
         .vpre    (vpre1),
         .vpost   (vpost1),
-        .vb_itd  (A),
-        .vb_idep (B),
-        .vb_itp  (B),
-        .vb_pot  (A),
-        .vw      (vw11),
-        .Iout    (net7)
+        .i_post    (net7),
+        .TE       (),
+        .BE       ()
     );
 
     stdp x2 (
-        .avdd    (avdd),
-        .avss    (avss),
+        .vdd    (vdd),
+        .vss    (vss),
         .nvpre   (nvpre2),
         .nvpost  (nvpost1),
         .vpre    (vpre2),
         .vpost   (vpost1),
-        .vb_itd  (A),
-        .vb_idep (B),
-        .vb_itp  (B),
-        .vb_pot  (A),
-        .vw      (),
-        .Iout    (net7)
+        .i_post    (net7),
+        .TE       (),
+        .BE       ()
     );
 
     stdp x3 (
-        .avdd    (avdd),
-        .avss    (avss),
+        .vdd    (vdd),
+        .vss    (vss),
         .nvpre   (nvpre3),
         .nvpost  (nvpost1),
         .vpre    (vpre3),
         .vpost   (vpost1),
-        .vb_itd  (A),
-        .vb_idep (B),
-        .vb_itp  (B),
-        .vb_pot  (A),
-        .vw      (),
-        .Iout    (net7)
+        .i_post    (net7),
+        .TE       (),
+        .BE       ()
     );
 
     stdp x4 (
-        .avdd    (avdd),
-        .avss    (avss),
+        .vdd    (vdd),
+        .vss    (vss),
         .nvpre   (nvpre4),
         .nvpost  (nvpost1),
         .vpre    (vpre4),
         .vpost   (vpost1),
-        .vb_itd  (A),
-        .vb_idep (B),
-        .vb_itp  (B),
-        .vb_pot  (A),
-        .vw      (),
-        .Iout    (net7)
+        .i_post    (net7),
+        .TE       (),
+        .BE       ()
     );
 
     stdp x5 (
-        .avdd    (avdd),
-        .avss    (avss),
+        .vdd    (vdd),
+        .vss    (vss),
         .nvpre   (nvpre1),
         .nvpost  (nvpost2),
         .vpre    (vpre1),
         .vpost   (vpost2),
-        .vb_itd  (A),
-        .vb_idep (B),
-        .vb_itp  (B),
-        .vb_pot  (A),
-        .vw      (),
-        .Iout    (net8)
+        .i_post    (net8),
+        .TE       (),
+        .BE       ()
     );
 
     stdp x6 (
-        .avdd    (avdd),
-        .avss    (avss),
+        .vdd    (vdd),
+        .vss    (vss),
         .nvpre   (nvpre2),
         .nvpost  (nvpost2),
         .vpre    (vpre2),
         .vpost   (vpost2),
-        .vb_itd  (A),
-        .vb_idep (B),
-        .vb_itp  (B),
-        .vb_pot  (A),
-        .vw      (),
-        .Iout    (net8)
+        .i_post    (net8),
+        .TE       (),
+        .BE       ()
     );
 
     stdp x7 (
-        .avdd    (avdd),
-        .avss    (avss),
+        .vdd    (vdd),
+        .vss    (vss),
         .nvpre   (nvpre3),
         .nvpost  (nvpost2),
         .vpre    (vpre3),
         .vpost   (vpost2),
-        .vb_itd  (A),
-        .vb_idep (B),
-        .vb_itp  (B),
-        .vb_pot  (A),
-        .vw      (),
-        .Iout    (net8)
+        .i_post    (net8),
+        .TE       (),
+        .BE       ()
     );
 
     stdp x8 (
-        .avdd    (avdd),
-        .avss    (avss),
+        .vdd    (vdd),
+        .vss    (vss),
         .nvpre   (nvpre4),
         .nvpost  (nvpost2),
         .vpre    (vpre4),
         .vpost   (vpost2),
-        .vb_itd  (A),
-        .vb_idep (B),
-        .vb_itp  (B),
-        .vb_pot  (A),
-        .vw      (vw42),
-        .Iout    (net8)
+        .i_post    (net8),
+        .TE       (),
+        .BE       ()
+    );
+
+    current_limit x9 (
+        .vdd      (vdd),
+        .vss      (vss),
+        .i_sum    (net7),
+        .ifwd     (i_post1)
+    );
+
+    current_limit x10 (
+        .vdd      (vdd),
+        .vss      (vss),
+        .i_sum    (net8),
+        .ifwd     (i_post2)
     );
 
 endmodule

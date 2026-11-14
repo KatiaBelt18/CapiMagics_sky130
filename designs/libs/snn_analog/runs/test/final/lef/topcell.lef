@@ -1,0 +1,337 @@
+VERSION 5.7 ;
+  NOWIREEXTENSIONATPIN ON ;
+  DIVIDERCHAR "/" ;
+  BUSBITCHARS "[]" ;
+MACRO topcell
+  CLASS BLOCK ;
+  FOREIGN topcell ;
+  ORIGIN 0.000 0.000 ;
+  SIZE 260.000 BY 205.000 ;
+  PIN Vin
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 5.000000 ;
+    PORT
+      LAYER met5 ;
+        RECT 0.000 27.300 3.200 30.500 ;
+    END
+  END Vin
+  PIN Vin_neg
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 5.000000 ;
+    PORT
+      LAYER met5 ;
+        RECT 0.000 74.900 3.200 78.100 ;
+    END
+  END Vin_neg
+  PIN vdd
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER met3 ;
+        RECT -2.080 3.280 261.980 4.880 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT -2.080 199.120 261.980 200.720 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT -2.080 3.280 -0.480 200.720 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 260.380 3.280 261.980 200.720 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT 95.800 95.080 146.145 96.680 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT 95.800 135.080 146.145 136.680 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT 95.800 175.080 146.145 176.680 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT 226.555 55.080 265.180 56.680 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT 243.260 95.080 265.180 96.680 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT 243.260 135.080 265.180 136.680 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT 243.260 175.080 265.180 176.680 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT 250.600 15.080 265.180 16.680 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 9.720 0.080 11.320 7.680 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 49.720 0.080 51.320 25.575 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 49.720 182.885 51.320 203.920 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 89.720 0.080 91.320 203.920 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 129.720 0.080 131.320 13.035 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 129.720 52.325 131.320 203.920 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 169.720 0.080 171.320 13.035 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 169.720 52.325 171.320 74.480 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 209.720 0.080 211.320 13.035 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 209.720 52.325 211.320 203.920 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 249.720 0.080 251.320 203.920 ;
+    END
+  END vdd
+  PIN vpost1
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.560000 ;
+    ANTENNADIFFAREA 0.390000 ;
+    PORT
+      LAYER met2 ;
+        RECT 64.950 0.000 65.230 0.280 ;
+    END
+  END vpost1
+  PIN vpost2
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.560000 ;
+    ANTENNADIFFAREA 0.390000 ;
+    PORT
+      LAYER met2 ;
+        RECT 194.670 0.000 194.950 0.280 ;
+    END
+  END vpost2
+  PIN vpre1
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.280000 ;
+    ANTENNADIFFAREA 0.390000 ;
+    PORT
+      LAYER met5 ;
+        RECT 0.000 122.500 3.200 125.700 ;
+    END
+  END vpre1
+  PIN vpre2
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    ANTENNAGATEAREA 0.280000 ;
+    ANTENNADIFFAREA 0.390000 ;
+    PORT
+      LAYER met5 ;
+        RECT 0.000 170.100 3.200 173.300 ;
+    END
+  END vpre2
+  PIN vss
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER met3 ;
+        RECT -5.280 0.080 265.180 1.680 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT -5.280 202.320 265.180 203.920 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT -5.280 0.080 -3.680 203.920 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 263.580 0.080 265.180 203.920 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT -5.280 18.680 -2.680 20.280 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT 95.800 98.680 146.145 100.280 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT 95.800 138.680 139.120 140.280 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT 95.800 178.680 146.145 180.280 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT 243.260 98.680 265.180 100.280 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT 243.260 178.680 265.180 180.280 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT 247.400 18.680 265.180 20.280 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT 247.400 58.680 265.180 60.280 ;
+    END
+    PORT
+      LAYER met3 ;
+        RECT 250.460 138.680 265.180 140.280 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 13.320 0.080 14.920 203.920 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 53.320 0.080 54.920 25.575 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 53.320 182.885 54.920 203.920 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 93.320 0.080 94.920 203.920 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 133.320 0.080 134.920 13.035 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 133.320 52.325 134.920 203.920 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 173.320 0.080 174.920 13.035 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 173.320 52.325 174.920 203.920 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 213.320 0.080 214.920 13.035 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 213.320 52.325 214.920 74.480 ;
+    END
+    PORT
+      LAYER met4 ;
+        RECT 253.320 0.080 254.920 203.920 ;
+    END
+  END vss
+  OBS
+      LAYER nwell ;
+        RECT 22.000 27.430 229.990 185.180 ;
+      LAYER li1 ;
+        RECT 22.310 27.560 229.780 185.050 ;
+      LAYER met1 ;
+        RECT 20.950 25.535 229.780 185.995 ;
+      LAYER met2 ;
+        RECT 8.370 0.560 235.000 196.365 ;
+        RECT 8.370 0.070 64.670 0.560 ;
+        RECT 65.510 0.070 194.390 0.560 ;
+        RECT 195.230 0.070 235.000 0.560 ;
+      LAYER met3 ;
+        RECT 3.030 180.680 240.000 196.345 ;
+        RECT 3.030 178.280 95.400 180.680 ;
+        RECT 146.545 178.280 240.000 180.680 ;
+        RECT 3.030 177.080 240.000 178.280 ;
+        RECT 3.030 174.680 95.400 177.080 ;
+        RECT 146.545 174.680 240.000 177.080 ;
+        RECT 3.030 140.680 240.000 174.680 ;
+        RECT 3.030 138.280 95.400 140.680 ;
+        RECT 139.520 138.280 240.000 140.680 ;
+        RECT 3.030 137.080 240.000 138.280 ;
+        RECT 3.030 134.680 95.400 137.080 ;
+        RECT 146.545 134.680 240.000 137.080 ;
+        RECT 3.030 100.680 240.000 134.680 ;
+        RECT 3.030 98.280 95.400 100.680 ;
+        RECT 146.545 98.280 240.000 100.680 ;
+        RECT 3.030 97.080 240.000 98.280 ;
+        RECT 3.030 94.680 95.400 97.080 ;
+        RECT 146.545 94.680 240.000 97.080 ;
+        RECT 3.030 57.080 240.000 94.680 ;
+        RECT 3.030 54.680 226.155 57.080 ;
+        RECT 3.030 11.055 240.000 54.680 ;
+      LAYER met4 ;
+        RECT 2.630 11.750 12.920 194.440 ;
+        RECT 15.320 182.485 49.320 194.440 ;
+        RECT 51.720 182.485 52.920 194.440 ;
+        RECT 55.320 182.485 89.320 194.440 ;
+        RECT 15.320 25.975 89.320 182.485 ;
+        RECT 15.320 11.750 49.320 25.975 ;
+        RECT 51.720 11.750 52.920 25.975 ;
+        RECT 55.320 11.750 89.320 25.975 ;
+        RECT 91.720 11.750 92.920 194.440 ;
+        RECT 95.320 51.925 129.320 194.440 ;
+        RECT 131.720 51.925 132.920 194.440 ;
+        RECT 135.320 74.880 172.920 194.440 ;
+        RECT 135.320 51.925 169.320 74.880 ;
+        RECT 171.720 51.925 172.920 74.880 ;
+        RECT 175.320 51.925 209.320 194.440 ;
+        RECT 211.720 74.880 240.000 194.440 ;
+        RECT 211.720 51.925 212.920 74.880 ;
+        RECT 215.320 51.925 240.000 74.880 ;
+        RECT 95.320 13.435 240.000 51.925 ;
+        RECT 95.320 11.750 129.320 13.435 ;
+        RECT 131.720 11.750 132.920 13.435 ;
+        RECT 135.320 11.750 169.320 13.435 ;
+        RECT 171.720 11.750 172.920 13.435 ;
+        RECT 175.320 11.750 209.320 13.435 ;
+        RECT 211.720 11.750 212.920 13.435 ;
+        RECT 215.320 11.750 240.000 13.435 ;
+      LAYER met5 ;
+        RECT 3.200 174.900 87.740 186.100 ;
+        RECT 4.800 168.500 87.740 174.900 ;
+        RECT 3.200 127.300 87.740 168.500 ;
+        RECT 4.800 120.900 87.740 127.300 ;
+        RECT 3.200 79.700 87.740 120.900 ;
+        RECT 4.800 73.300 87.740 79.700 ;
+        RECT 3.200 32.100 87.740 73.300 ;
+        RECT 4.800 28.100 87.740 32.100 ;
+  END
+END topcell
+END LIBRARY
+

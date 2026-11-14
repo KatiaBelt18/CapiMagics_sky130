@@ -47,13 +47,13 @@ Net: a_15_n50#                             |Net: a_15_n50#
                                            |                                           
 Net: a_n33_n246#                           |Net: a_n33_n246#                           
   sky130_fd_pr__nfet_01v8/2 = 1            |  sky130_fd_pr__nfet_01v8/2 = 1            
-                                           |  c/bottom = 1                             
-                                           |  c/top = 2                                
+                                           |  c/bottom = 2                             
+                                           |  c/top = 1                                
                                            |                                           
 Net: a_n110_n50#                           |Net: a_n110_n50#                           
   sky130_fd_pr__nfet_01v8/(1|3) = 1        |  sky130_fd_pr__nfet_01v8/(1|3) = 1        
-                                           |  c/bottom = 2                             
-                                           |  c/top = 1                                
+                                           |  c/top = 2                                
+                                           |  c/bottom = 1                             
                                            |                                           
 Net: a_n324_n439#                          |Net: a_n324_n439#                          
   sky130_fd_pr__nfet_01v8/4 = 1            |  sky130_fd_pr__nfet_01v8/4 = 1            
@@ -110,17 +110,17 @@ Net: a_15_n50#                             |Net: a_15_n50#
                                            |                                           
 Net: a_n110_n50#                           |Net: a_n110_n50#                           
   sky130_fd_pr__pfet_01v8/(1|3) = 1        |  sky130_fd_pr__pfet_01v8/(1|3) = 1        
-                                           |  c/bottom = 3                             
-                                           |  c/top = 1                                
+                                           |  c/top = 4                                
                                            |                                           
 Net: a_n33_n246#                           |Net: a_n33_n246#                           
   sky130_fd_pr__pfet_01v8/2 = 1            |  sky130_fd_pr__pfet_01v8/2 = 1            
-                                           |  c/top = 4                                
+                                           |  c/bottom = 2                             
+                                           |  c/top = 2                                
                                            |                                           
 Net: w_n370_n485#                          |Net: w_n370_n485#                          
   sky130_fd_pr__pfet_01v8/4 = 1            |  sky130_fd_pr__pfet_01v8/4 = 1            
-                                           |  c/top = 2                                
-                                           |  c/bottom = 2                             
+                                           |  c/bottom = 3                             
+                                           |  c/top = 1                                
                                            |                                           
 (no matching net)                          |Net: VSUBS                                 
                                            |  c/bottom = 4                             
@@ -187,8 +187,7 @@ Circuit 1: m4                              |Circuit 2: m4
 ---------------------------------------------------------------------------------------
 Net: a_15_n100#                            |Net: a_15_n100#                            
   sky130_fd_pr__pfet_01v8/(1|3) = 1        |  sky130_fd_pr__pfet_01v8/(1|3) = 1        
-                                           |  c/bottom = 3                             
-                                           |  c/top = 1                                
+                                           |  c/top = 4                                
                                            |                                           
 Net: a_n110_n100#                          |Net: a_n110_n100#                          
   sky130_fd_pr__pfet_01v8/(1|3) = 1        |  sky130_fd_pr__pfet_01v8/(1|3) = 1        
@@ -197,12 +196,13 @@ Net: a_n110_n100#                          |Net: a_n110_n100#
                                            |                                           
 Net: a_n33_n296#                           |Net: a_n33_n296#                           
   sky130_fd_pr__pfet_01v8/2 = 1            |  sky130_fd_pr__pfet_01v8/2 = 1            
-                                           |  c/top = 4                                
+                                           |  c/bottom = 2                             
+                                           |  c/top = 2                                
                                            |                                           
 Net: w_n370_n535#                          |Net: w_n370_n535#                          
   sky130_fd_pr__pfet_01v8/4 = 1            |  sky130_fd_pr__pfet_01v8/4 = 1            
-                                           |  c/top = 2                                
-                                           |  c/bottom = 2                             
+                                           |  c/bottom = 3                             
+                                           |  c/top = 1                                
                                            |                                           
 (no matching net)                          |Net: VSUBS                                 
                                            |  c/bottom = 4                             
@@ -269,8 +269,7 @@ Circuit 1: m2                              |Circuit 2: m2
 ---------------------------------------------------------------------------------------
 Net: a_15_n50#                             |Net: a_15_n50#                             
   sky130_fd_pr__nfet_01v8/(1|3) = 1        |  sky130_fd_pr__nfet_01v8/(1|3) = 1        
-                                           |  c/bottom = 1                             
-                                           |  c/top = 2                                
+                                           |  c/top = 3                                
                                            |                                           
 Net: a_n33_n246#                           |Net: a_n33_n246#                           
   sky130_fd_pr__nfet_01v8/2 = 1            |  sky130_fd_pr__nfet_01v8/2 = 1            
@@ -279,7 +278,8 @@ Net: a_n33_n246#                           |Net: a_n33_n246#
                                            |                                           
 Net: a_n110_n50#                           |Net: a_n110_n50#                           
   sky130_fd_pr__nfet_01v8/(1|3) = 1        |  sky130_fd_pr__nfet_01v8/(1|3) = 1        
-                                           |  c/top = 3                                
+                                           |  c/top = 2                                
+                                           |  c/bottom = 1                             
                                            |                                           
 Net: a_n324_n439#                          |Net: a_n324_n439#                          
   sky130_fd_pr__nfet_01v8/4 = 1            |  sky130_fd_pr__nfet_01v8/4 = 1            
@@ -331,8 +331,7 @@ Circuit 1: m7                              |Circuit 2: m7
 ---------------------------------------------------------------------------------------
 Net: a_15_n50#                             |Net: a_15_n50#                             
   sky130_fd_pr__pfet_01v8/(1|3) = 1        |  sky130_fd_pr__pfet_01v8/(1|3) = 1        
-                                           |  c/bottom = 3                             
-                                           |  c/top = 1                                
+                                           |  c/top = 4                                
                                            |                                           
 Net: a_n110_n50#                           |Net: a_n110_n50#                           
   sky130_fd_pr__pfet_01v8/(1|3) = 1        |  sky130_fd_pr__pfet_01v8/(1|3) = 1        
@@ -341,12 +340,13 @@ Net: a_n110_n50#                           |Net: a_n110_n50#
                                            |                                           
 Net: a_n33_n246#                           |Net: a_n33_n246#                           
   sky130_fd_pr__pfet_01v8/2 = 1            |  sky130_fd_pr__pfet_01v8/2 = 1            
-                                           |  c/top = 4                                
+                                           |  c/bottom = 2                             
+                                           |  c/top = 2                                
                                            |                                           
 Net: w_n370_n485#                          |Net: w_n370_n485#                          
   sky130_fd_pr__pfet_01v8/4 = 1            |  sky130_fd_pr__pfet_01v8/4 = 1            
-                                           |  c/top = 2                                
-                                           |  c/bottom = 2                             
+                                           |  c/bottom = 3                             
+                                           |  c/top = 1                                
                                            |                                           
 (no matching net)                          |Net: VSUBS                                 
                                            |  c/bottom = 4                             
@@ -413,8 +413,7 @@ Circuit 1: m5                              |Circuit 2: m5
 ---------------------------------------------------------------------------------------
 Net: a_15_n100#                            |Net: a_15_n100#                            
   sky130_fd_pr__pfet_01v8/(1|3) = 1        |  sky130_fd_pr__pfet_01v8/(1|3) = 1        
-                                           |  c/bottom = 3                             
-                                           |  c/top = 1                                
+                                           |  c/top = 4                                
                                            |                                           
 Net: a_n110_n100#                          |Net: a_n110_n100#                          
   sky130_fd_pr__pfet_01v8/(1|3) = 1        |  sky130_fd_pr__pfet_01v8/(1|3) = 1        
@@ -423,12 +422,13 @@ Net: a_n110_n100#                          |Net: a_n110_n100#
                                            |                                           
 Net: a_n33_n296#                           |Net: a_n33_n296#                           
   sky130_fd_pr__pfet_01v8/2 = 1            |  sky130_fd_pr__pfet_01v8/2 = 1            
-                                           |  c/top = 4                                
+                                           |  c/bottom = 2                             
+                                           |  c/top = 2                                
                                            |                                           
 Net: w_n370_n535#                          |Net: w_n370_n535#                          
   sky130_fd_pr__pfet_01v8/4 = 1            |  sky130_fd_pr__pfet_01v8/4 = 1            
-                                           |  c/top = 2                                
-                                           |  c/bottom = 2                             
+                                           |  c/bottom = 3                             
+                                           |  c/top = 1                                
                                            |                                           
 (no matching net)                          |Net: VSUBS                                 
                                            |  c/bottom = 4                             
@@ -495,8 +495,7 @@ Circuit 1: m3                              |Circuit 2: m3
 ---------------------------------------------------------------------------------------
 Net: a_15_n100#                            |Net: a_15_n100#                            
   sky130_fd_pr__pfet_01v8/(1|3) = 1        |  sky130_fd_pr__pfet_01v8/(1|3) = 1        
-                                           |  c/bottom = 3                             
-                                           |  c/top = 1                                
+                                           |  c/top = 4                                
                                            |                                           
 Net: a_n110_n100#                          |Net: a_n110_n100#                          
   sky130_fd_pr__pfet_01v8/(1|3) = 1        |  sky130_fd_pr__pfet_01v8/(1|3) = 1        
@@ -505,12 +504,13 @@ Net: a_n110_n100#                          |Net: a_n110_n100#
                                            |                                           
 Net: a_n33_n296#                           |Net: a_n33_n296#                           
   sky130_fd_pr__pfet_01v8/2 = 1            |  sky130_fd_pr__pfet_01v8/2 = 1            
-                                           |  c/top = 4                                
+                                           |  c/bottom = 2                             
+                                           |  c/top = 2                                
                                            |                                           
 Net: w_n370_n535#                          |Net: w_n370_n535#                          
   sky130_fd_pr__pfet_01v8/4 = 1            |  sky130_fd_pr__pfet_01v8/4 = 1            
-                                           |  c/top = 2                                
-                                           |  c/bottom = 2                             
+                                           |  c/bottom = 3                             
+                                           |  c/top = 1                                
                                            |                                           
 (no matching net)                          |Net: VSUBS                                 
                                            |  c/bottom = 4                             

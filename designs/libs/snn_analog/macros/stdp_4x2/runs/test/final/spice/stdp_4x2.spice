@@ -1,0 +1,24 @@
+* NGSPICE file created from stdp_4x2.ext - technology: sky130A
+
+* Black-box entry subcircuit for stdp abstract view
+.subckt stdp vdd vss nvpost vpost vpre nvpre i_post TE BE
+.ends
+
+* Black-box entry subcircuit for current_limit abstract view
+.subckt current_limit vdd vss i_sum ifwd
+.ends
+
+.subckt stdp_4x2 i_post1 i_post2 nvpost1 nvpost2 nvpre1 nvpre2 nvpre3 nvpre4 vdd vpost1
++ vpost2 vpre1 vpre2 vpre3 vpre4 vss
+Xx1 vdd vss nvpost1 vpost1 vpre1 nvpre1 x9/i_sum x1/TE x1/BE stdp
+Xx2 vdd vss nvpost1 vpost1 vpre2 nvpre2 x9/i_sum x2/TE x2/BE stdp
+Xx3 vdd vss nvpost1 vpost1 vpre3 nvpre3 x9/i_sum x3/TE x3/BE stdp
+Xx4 vdd vss nvpost1 vpost1 vpre4 nvpre4 x9/i_sum x4/TE x4/BE stdp
+Xx5 vdd vss nvpost2 vpost2 vpre1 nvpre1 x8/i_post x5/TE x5/BE stdp
+Xx6 vdd vss nvpost2 vpost2 vpre2 nvpre2 x8/i_post x6/TE x6/BE stdp
+Xx7 vdd vss nvpost2 vpost2 vpre3 nvpre3 x8/i_post x7/TE x7/BE stdp
+Xx8 vdd vss nvpost2 vpost2 vpre4 nvpre4 x8/i_post x8/TE x8/BE stdp
+Xx9 vdd vss x9/i_sum i_post1 current_limit
+Xx10 vdd vss x8/i_post i_post2 current_limit
+.ends
+

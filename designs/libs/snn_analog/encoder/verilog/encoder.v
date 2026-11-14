@@ -1,6 +1,6 @@
 module encoder(
-    inout  vdd,   // alimentacion
-    inout  vss,   // tierra
+    inout  Vdd,   // alimentacion
+    inout  Vss,   // tierra
     input  Vin,   // voltaje de entrada
     input Vin_neg,     // entrada 50n
     output Iex_1_i,

@@ -1,0 +1,23 @@
+(DELAYFILE
+ (SDFVERSION "3.0")
+ (DESIGN "topcell")
+ (DATE "Fri Nov 13 21:06:34 2026")
+ (VENDOR "Parallax")
+ (PROGRAM "STA")
+ (VERSION "2.7.0")
+ (DIVIDER .)
+ (VOLTAGE 1.950::1.950)
+ (PROCESS "1.000::1.000")
+ (TEMPERATURE -40.000::-40.000)
+ (TIMESCALE 1ns)
+ (CELL
+  (CELLTYPE "topcell")
+  (INSTANCE)
+  (DELAY
+   (ABSOLUTE
+    (INTERCONNECT Vin u_encoder.Vin (0.059:0.059:0.059) (0.026:0.026:0.026))
+    (INTERCONNECT Vin_neg u_encoder.Vin_neg (0.084:0.084:0.084) (0.038:0.038:0.038))
+   )
+  )
+ )
+)

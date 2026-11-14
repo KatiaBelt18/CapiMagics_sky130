@@ -14,12 +14,12 @@ library (stdp_lib) {
 
   cell (stdp) {
     area : 8301.50;
-    pin (avdd) {
+    pin (vdd) {
       direction : inout;
       pg_type : primary_power;
       capacitance : 0.001;
     }
-    pin (avss) {
+    pin (vss) {
       direction : inout;
       pg_type : primary_ground;
       capacitance : 0.001;
@@ -40,28 +40,16 @@ library (stdp_lib) {
       direction : input;
       capacitance : 0.001;
     }
-    pin (vb_idep) {
-      direction : input;
-      capacitance : 0.001;
-    }
-    pin (vb_itd) {
-      direction : input;
-      capacitance : 0.001;
-    }
-    pin (vb_itp) {
-      direction : input;
-      capacitance : 0.001;
-    }
-    pin (vb_pot) {
-      direction : input;
-      capacitance : 0.001;
-    }
-    pin (vw) {
-      direction : input;
-      capacitance : 0.001;
-    }
-    pin (Iout) {
+    pin (i_post) {
       direction : output;
+      capacitance : 0.001;
+    }
+    pin (TE) {
+      direction : inout;
+      capacitance : 0.001;
+    }
+    pin (BE) {
+      direction : inout;
       capacitance : 0.001;
     }
   }

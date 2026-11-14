@@ -1,0 +1,57 @@
+library (topcell) {
+  comment                        : "";
+  delay_model                    : table_lookup;
+  simulation                     : false;
+  capacitive_load_unit (1,pF);
+  leakage_power_unit             : 1pW;
+  current_unit                   : "1mA";
+  pulling_resistance_unit        : "1kohm";
+  time_unit                      : "1ns";
+  voltage_unit                   : "1v";
+  library_features(report_delay_calculation);
+
+  input_threshold_pct_rise : 50;
+  input_threshold_pct_fall : 50;
+  output_threshold_pct_rise : 50;
+  output_threshold_pct_fall : 50;
+  slew_lower_threshold_pct_rise : 20;
+  slew_lower_threshold_pct_fall : 20;
+  slew_upper_threshold_pct_rise : 80;
+  slew_upper_threshold_pct_fall : 80;
+  slew_derate_from_library : 1.0;
+
+
+  nom_process                    : 1.0;
+  nom_temperature                : 25.0;
+  nom_voltage                    : 1.80;
+
+
+  cell ("topcell") {
+    is_macro_cell : true;
+    pin("Vin") {
+      direction : input;
+      capacitance : 0.0223;
+    }
+    pin("Vin_neg") {
+      direction : input;
+      capacitance : 0.0327;
+    }
+    pin("vpost1") {
+      direction : output;
+      capacitance : 0.0176;
+    }
+    pin("vpost2") {
+      direction : output;
+      capacitance : 0.0144;
+    }
+    pin("vpre1") {
+      direction : output;
+      capacitance : 0.0233;
+    }
+    pin("vpre2") {
+      direction : output;
+      capacitance : 0.0244;
+    }
+  }
+
+}

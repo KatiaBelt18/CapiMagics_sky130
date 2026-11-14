@@ -1,0 +1,348 @@
+{
+  "creator": "Yosys 0.64 (git sha1 6d2c445ae, g++ 13.3.0-6ubuntu2~24.04.1 -fPIC -O3)",
+  "modules": {
+    "topcell": {
+      "attributes": {
+        "hdlname": "topcell",
+        "top": "00000000000000000000000000000001",
+        "src": "/foss/designs/libs/snn_analog/topcell.v:2.1-107.10"
+      },
+      "ports": {
+        "Vin": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "Vin_neg": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "vpre1": {
+          "direction": "output",
+          "bits": [ 4 ]
+        },
+        "vpre2": {
+          "direction": "output",
+          "bits": [ 5 ]
+        },
+        "vpost1": {
+          "direction": "output",
+          "bits": [ 6 ]
+        },
+        "vpost2": {
+          "direction": "output",
+          "bits": [ 7 ]
+        },
+        "vdd": {
+          "direction": "inout",
+          "bits": [ 8 ]
+        },
+        "vss": {
+          "direction": "inout",
+          "bits": [ 9 ]
+        }
+      },
+      "cells": {
+        "u_encoder": {
+          "hide_name": 0,
+          "type": "encoder",
+          "parameters": {
+          },
+          "attributes": {
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/foss/designs/libs/snn_analog/topcell.v:47.13-56.6"
+          },
+          "port_directions": {
+            "Iex_1_i": "output",
+            "Iex_2_i": "output",
+            "Iex_3_i": "output",
+            "Iex_4_i": "output",
+            "Vdd": "inout",
+            "Vin": "input",
+            "Vin_neg": "input",
+            "Vss": "inout"
+          },
+          "connections": {
+            "Iex_1_i": [ 10 ],
+            "Iex_2_i": [ 11 ],
+            "Iex_3_i": [ 12 ],
+            "Iex_4_i": [ 13 ],
+            "Vdd": [ 8 ],
+            "Vin": [ 2 ],
+            "Vin_neg": [ 3 ],
+            "Vss": [ 9 ]
+          }
+        },
+        "u_layer_input": {
+          "hide_name": 0,
+          "type": "layer_input",
+          "parameters": {
+          },
+          "attributes": {
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/foss/designs/libs/snn_analog/topcell.v:59.17-74.6"
+          },
+          "port_directions": {
+            "Iext1": "input",
+            "Iext2": "input",
+            "Iext3": "input",
+            "Iext4": "input",
+            "nvout_1": "output",
+            "nvout_2": "output",
+            "nvout_3": "output",
+            "nvout_4": "output",
+            "vdd": "inout",
+            "vout_1": "output",
+            "vout_2": "output",
+            "vout_3": "output",
+            "vout_4": "output",
+            "vss": "inout"
+          },
+          "connections": {
+            "Iext1": [ 10 ],
+            "Iext2": [ 11 ],
+            "Iext3": [ 12 ],
+            "Iext4": [ 13 ],
+            "nvout_1": [ 14 ],
+            "nvout_2": [ 15 ],
+            "nvout_3": [ 16 ],
+            "nvout_4": [ 17 ],
+            "vdd": [ 8 ],
+            "vout_1": [ 4 ],
+            "vout_2": [ 5 ],
+            "vout_3": [ 18 ],
+            "vout_4": [ 19 ],
+            "vss": [ 9 ]
+          }
+        },
+        "u_layer_output": {
+          "hide_name": 0,
+          "type": "layer_output",
+          "parameters": {
+          },
+          "attributes": {
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/foss/designs/libs/snn_analog/topcell.v:96.18-103.6"
+          },
+          "port_directions": {
+            "Iext1": "input",
+            "Iext2": "input",
+            "nvout_1": "output",
+            "nvout_2": "output",
+            "vout_1": "output",
+            "vout_2": "output"
+          },
+          "connections": {
+            "Iext1": [ 20 ],
+            "Iext2": [ 21 ],
+            "nvout_1": [ 22 ],
+            "nvout_2": [ 23 ],
+            "vout_1": [ 6 ],
+            "vout_2": [ 7 ]
+          }
+        },
+        "u_stdp_4x2": {
+          "hide_name": 0,
+          "type": "stdp_4x2",
+          "parameters": {
+          },
+          "attributes": {
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/foss/designs/libs/snn_analog/topcell.v:76.14-93.6"
+          },
+          "port_directions": {
+            "i_post1": "output",
+            "i_post2": "output",
+            "nvpost1": "input",
+            "nvpost2": "input",
+            "nvpre1": "input",
+            "nvpre2": "input",
+            "nvpre3": "input",
+            "nvpre4": "input",
+            "vdd": "inout",
+            "vpost1": "input",
+            "vpost2": "input",
+            "vpre1": "input",
+            "vpre2": "input",
+            "vpre3": "input",
+            "vpre4": "input",
+            "vss": "inout"
+          },
+          "connections": {
+            "i_post1": [ 20 ],
+            "i_post2": [ 21 ],
+            "nvpost1": [ 22 ],
+            "nvpost2": [ 23 ],
+            "nvpre1": [ 14 ],
+            "nvpre2": [ 15 ],
+            "nvpre3": [ 16 ],
+            "nvpre4": [ 17 ],
+            "vdd": [ 8 ],
+            "vpost1": [ 6 ],
+            "vpost2": [ 7 ],
+            "vpre1": [ 4 ],
+            "vpre2": [ 5 ],
+            "vpre3": [ 18 ],
+            "vpre4": [ 19 ],
+            "vss": [ 9 ]
+          }
+        }
+      },
+      "netnames": {
+        "Vin": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/topcell.v:4.11-4.14"
+          }
+        },
+        "Vin_neg": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/topcell.v:5.11-5.18"
+          }
+        },
+        "ifwd1_net": {
+          "hide_name": 0,
+          "bits": [ 20 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/topcell.v:37.10-37.19"
+          }
+        },
+        "ifwd2_net": {
+          "hide_name": 0,
+          "bits": [ 21 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/topcell.v:38.10-38.19"
+          }
+        },
+        "net3": {
+          "hide_name": 0,
+          "bits": [ 10 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/topcell.v:21.10-21.14"
+          }
+        },
+        "net4": {
+          "hide_name": 0,
+          "bits": [ 11 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/topcell.v:22.10-22.14"
+          }
+        },
+        "net5": {
+          "hide_name": 0,
+          "bits": [ 12 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/topcell.v:23.10-23.14"
+          }
+        },
+        "net6": {
+          "hide_name": 0,
+          "bits": [ 13 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/topcell.v:24.10-24.14"
+          }
+        },
+        "nvpost1_net": {
+          "hide_name": 0,
+          "bits": [ 22 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/topcell.v:34.10-34.21"
+          }
+        },
+        "nvpost2_net": {
+          "hide_name": 0,
+          "bits": [ 23 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/topcell.v:36.10-36.21"
+          }
+        },
+        "nvpre1_int": {
+          "hide_name": 0,
+          "bits": [ 14 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/topcell.v:27.21-27.31"
+          }
+        },
+        "nvpre2_int": {
+          "hide_name": 0,
+          "bits": [ 15 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/topcell.v:28.21-28.31"
+          }
+        },
+        "nvpre3_int": {
+          "hide_name": 0,
+          "bits": [ 16 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/topcell.v:29.21-29.31"
+          }
+        },
+        "nvpre4_int": {
+          "hide_name": 0,
+          "bits": [ 17 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/topcell.v:30.21-30.31"
+          }
+        },
+        "vdd": {
+          "hide_name": 0,
+          "bits": [ 8 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/topcell.v:16.11-16.14"
+          }
+        },
+        "vpost1": {
+          "hide_name": 0,
+          "bits": [ 6 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/topcell.v:12.12-12.18"
+          }
+        },
+        "vpost2": {
+          "hide_name": 0,
+          "bits": [ 7 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/topcell.v:13.12-13.18"
+          }
+        },
+        "vpre1": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/topcell.v:10.12-10.17"
+          }
+        },
+        "vpre2": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/topcell.v:11.12-11.17"
+          }
+        },
+        "vpre3_int": {
+          "hide_name": 0,
+          "bits": [ 18 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/topcell.v:29.10-29.19"
+          }
+        },
+        "vpre4_int": {
+          "hide_name": 0,
+          "bits": [ 19 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/topcell.v:30.10-30.19"
+          }
+        },
+        "vss": {
+          "hide_name": 0,
+          "bits": [ 9 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/topcell.v:17.11-17.14"
+          }
+        }
+      }
+    }
+  }
+}
