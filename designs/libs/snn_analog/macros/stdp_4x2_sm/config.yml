@@ -1,0 +1,188 @@
+meta:
+  version: 3
+  flow: Classic
+
+DESIGN_NAME: stdp_4x2
+
+# --- RTL del top ---
+VERILOG_FILES:
+  - dir::stdp_4x2.v
+
+IO_PIN_ORDER_CFG: dir::pin.cfg
+
+# --- Floorplaning ---
+FP_SIZING: absolute
+DIE_AREA:
+  - 0
+  - 0
+  - 80  #75
+  - 110 #110
+
+# --- Alimentación y Potencia ---
+VDD_NETS:
+  - vdd
+GND_NETS:
+  - vss
+  
+PAD_LIBS: {} #para ignorar los pads de la librería de pads del PDK y usar los pads de la macro, se necesita ignoras las librerias de 5V0
+
+PDN_VERTICAL_LAYER: met4
+PDN_HORIZONTAL_LAYER: met3
+
+
+IGNORE_DISCONNECTED_MODULES:
+  - stdp
+
+# STD_CELL_LIBRARY: "gf180mcu_fd_sc_mcu7t5v0"
+
+# --- Manejo de Verificaciones para Diseños Analógicos / Macros ---
+ERROR_ON_LINTER_ERRORS: false
+ERROR_ON_LINTER_WARNINGS: false
+ERROR_ON_UNMAPPED_CELLS: false
+ERROR_ON_SYNTH_CHECKS: false
+ERROR_ON_NL_ASSIGN_STATEMENTS: false
+ERROR_ON_PDN_VIOLATIONS: false
+
+# ---- FLAGS PDN
+PDN_ENABLE_RAILS: false
+PDN_MULTILAYER: true
+PDN_VWIDTH: 1.6
+PDN_HWIDTH: 1.6
+PDN_VSPACING: 2.0
+PDN_HSPACING: 2.0
+PDN_VPITCH: 25    #25
+PDN_HPITCH: 25    #50
+PDN_VOFFSET: 5  #15
+PDN_HOFFSET: 18  #18
+PDN_CORE_RING: true
+PDN_CORE_RING_VWIDTH: 1.6
+PDN_CORE_RING_HWIDTH: 1.6
+PDN_CORE_RING_VSPACING: 1.6
+PDN_CORE_RING_HSPACING: 1.6
+
+
+# Conexión de alimentación a cada macro
+PDN_MACRO_CONNECTIONS:
+  - "x1 vdd vss vdd vss"
+  - "x2 vdd vss vdd vss"
+  - "x3 vdd vss vdd vss"
+  - "x4 vdd vss vdd vss"
+  - "x5 vdd vss vdd vss"
+  - "x6 vdd vss vdd vss"
+  - "x7 vdd vss vdd vss"
+  - "x8 vdd vss vdd vss"
+
+# --- Optimizaciones para Macros / Desactivación de Diodos Antenna ---
+PL_TIMING_DRIVEN: false
+RUN_POST_GPL_DESIGN_REPAIR: false
+RUN_CTS: false
+RUN_POST_CTS_RESIZER_TIMING: false
+RUN_POST_GRT_RESIZER_TIMING: false
+RUN_HEURISTIC_DIODE_INSERTION: false
+RUN_ANTENNA_REPAIR: false
+RUN_FILL_INSERTION: false
+RUN_TAP_ENDCAP_INSERTION: false
+RUN_IRDROP_REPORT: false
+GRT_MACRO_EXTENSION: 0.2
+
+# --- Direct LEF/GDS Blackbox Include ---
+EXTRA_LEFS:
+  - /foss/designs/libs/snn_analog/stdp/lef/stdp.lef
+  - /foss/designs/libs/snn_analog/current_limit/lef/current_limit.lef
+EXTRA_GDS:
+  - /foss/designs/libs/snn_analog/stdp/gds/stdp.gds
+  - /foss/designs/libs/snn_analog/current_limit/gds/current_limit.gds
+
+# --- Routing (GF180MCU) ---
+PRIMARY_GDSII_STREAMOUT_TOOL: klayout
+MAGIC_ZEROIZE_ORIGIN: false
+ERROR_ON_MAGIC_DRC: false
+KLAYOUT_FILLER_OPTIONS:
+  Metal2_ignore_active: false
+MAGIC_EXT_UNIQUE: notopports
+
+RT_MIN_LAYER: met2
+RT_MAX_LAYER: met4
+# ROUTING_CORES: 12
+DRT_THREADS: 12
+GRT_ALLOW_CONGESTION: true
+
+
+IO_PIN_H_LAYER: met2
+IO_PIN_V_LAYER: met2
+
+IO_PIN_H_LENGTH: 2.5
+IO_PIN_V_LENGTH: 2.5
+IO_PIN_V_THICKNESS_MULT: 3
+IO_PIN_H_THICKNESS_MULT: 3 #10
+
+NON_DEFAULT_RULES:
+  ndr_safe_spacing:
+    width:
+      - met3
+      - "0.3"
+    spacing:
+      - met3
+      - "1.1"
+
+
+DRT_ASSIGN_NDR:
+  ".*": ndr_safe_spacing
+
+# --- Definición de Macros Analógicos ---
+MACROS:
+  stdp:
+    gds:
+      - /foss/designs/libs/snn_analog/stdp/gds/stdp_sm.gds
+    lef:
+      - /foss/designs/libs/snn_analog/stdp/lef/stdp.lef
+    spice:
+      - /foss/designs/libs/snn_analog/stdp/spice/stdp.spice
+    vh:
+      - /foss/designs/libs/snn_analog/stdp/verilog/stdp.v
+    lib:
+      "*":
+        - /foss/designs/libs/snn_analog/stdp/lib/stdp.lib
+    instances:
+      x1:
+        location: [5, 85]  #5
+        orientation: N
+      x2:
+        location: [5, 60]
+        orientation: N
+      x3:
+        location: [5, 35]
+        orientation: N
+      x4:
+        location: [5, 10]
+        orientation: N
+#-----------------------------------------        
+      x5:
+        location: [32, 85] #32
+        orientation: N
+      x6:
+        location: [32, 60]
+        orientation: N
+      x7:
+        location: [32, 35]
+        orientation: N
+      x8:
+        location: [32, 10]
+        orientation: N
+
+  current_limit:
+    gds:
+      - /foss/designs/libs/snn_analog/current_limit/gds/current_limit.gds
+    lef:
+      - /foss/designs/libs/snn_analog/current_limit/lef/current_limit.lef
+    spice:
+      - /foss/designs/libs/snn_analog/current_limit/spice/current_limit.spice
+    vh:
+      - /foss/designs/libs/snn_analog/current_limit/verilog/current_limit.v
+    instances:
+      x9:
+        location: [58, 35] #7
+        orientation: N
+      x10:
+        location: [58, 60]
+        orientation: N

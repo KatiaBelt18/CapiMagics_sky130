@@ -1,0 +1,80 @@
+
+Cell stdp (0) disconnected node: vdd
+Cell stdp (0) disconnected node: vss
+Cell stdp (0) disconnected node: nvpost
+Cell stdp (0) disconnected node: vpost
+Cell stdp (0) disconnected node: vpre
+Cell stdp (0) disconnected node: nvpre
+Cell stdp (0) disconnected node: i_post
+Cell stdp (0) disconnected node: TE
+Cell stdp (0) disconnected node: BE
+
+Subcircuit pins:
+Circuit 1: stdp                            |Circuit 2: stdp                            
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+vss                                        |vss                                        
+nvpost                                     |nvpost                                     
+vpost                                      |vpost                                      
+vpre                                       |vpre                                       
+nvpre                                      |nvpre                                      
+i_post                                     |i_post                                     
+TE                                         |(no matching pin)                          
+BE                                         |(no matching pin)                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes stdp and stdp are equivalent.
+
+Cell current_limit (0) disconnected node: vdd
+Cell current_limit (0) disconnected node: vss
+Cell current_limit (0) disconnected node: i_sum
+Cell current_limit (0) disconnected node: ifwd
+
+Subcircuit pins:
+Circuit 1: current_limit                   |Circuit 2: current_limit                   
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+vss                                        |vss                                        
+i_sum                                      |i_sum                                      
+ifwd                                       |ifwd                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes current_limit and current_limit are equivalent.
+
+Subcircuit summary:
+Circuit 1: stdp_4x2                        |Circuit 2: stdp_4x2                        
+-------------------------------------------|-------------------------------------------
+stdp (8)                                   |stdp (8)                                   
+current_limit (2)                          |current_limit (2)                          
+Number of devices: 10                      |Number of devices: 10                      
+Number of nets: 18                         |Number of nets: 18                         
+---------------------------------------------------------------------------------------
+Resolving symmetries by property value.
+Resolving symmetries by pin name.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: stdp_4x2                        |Circuit 2: stdp_4x2                        
+-------------------------------------------|-------------------------------------------
+i_post2                                    |i_post2                                    
+i_post1                                    |i_post1                                    
+vpre4                                      |vpre4                                      
+vpre3                                      |vpre3                                      
+vpre2                                      |vpre2                                      
+vpre1                                      |vpre1                                      
+nvpre4                                     |nvpre4                                     
+nvpre3                                     |nvpre3                                     
+nvpre2                                     |nvpre2                                     
+nvpre1                                     |nvpre1                                     
+nvpost2                                    |nvpost2                                    
+nvpost1                                    |nvpost1                                    
+vpost2                                     |vpost2                                     
+vpost1                                     |vpost1                                     
+vdd                                        |vdd                                        
+vss                                        |vss                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes stdp_4x2 and stdp_4x2 are equivalent.
+
+Final result: Circuits match uniquely.
+.

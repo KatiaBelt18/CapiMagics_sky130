@@ -42,4 +42,7 @@ spiceprefix=X
 C {ammeter.sym} 180 -10 1 0 {name=Vmeas savecurrent=true spice_ignore=0}
 C {lab_pin.sym} 220 -10 2 0 {name=p22 sig_type=std_logic lab=TE}
 C {lab_pin.sym} 230 80 2 0 {name=p23 sig_type=std_logic lab=BE}
-C {libs/snn_analog/stdp/sch/stdp_pex.sym} -20 -10 0 0 {name=x1}
+C {libs/snn_analog/stdp/sch/stdp_sm.sym} -20 -10 0 0 {name=x2
+}
+C {libs/snn_analog/stdp/sch/stdp_pex.sym} 40 260 0 0 {name=x1
+spice_ignore=true}

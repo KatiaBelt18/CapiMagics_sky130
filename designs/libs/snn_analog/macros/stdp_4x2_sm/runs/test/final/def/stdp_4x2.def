@@ -1,0 +1,394 @@
+VERSION 5.8 ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+DESIGN stdp_4x2 ;
+UNITS DISTANCE MICRONS 1000 ;
+DIEAREA ( 0 0 ) ( 80000 110000 ) ;
+ROW ROW_1_3 unithd 65780 13600 FS DO 18 BY 1 STEP 460 0 ;
+ROW ROW_2_3 unithd 65780 16320 N DO 18 BY 1 STEP 460 0 ;
+ROW ROW_3_3 unithd 65780 19040 FS DO 18 BY 1 STEP 460 0 ;
+ROW ROW_4_3 unithd 65780 21760 N DO 18 BY 1 STEP 460 0 ;
+ROW ROW_28_3 unithd 65780 87040 N DO 18 BY 1 STEP 460 0 ;
+ROW ROW_29_3 unithd 65780 89760 FS DO 18 BY 1 STEP 460 0 ;
+ROW ROW_30_3 unithd 65780 92480 N DO 18 BY 1 STEP 460 0 ;
+ROW ROW_31_3 unithd 65780 95200 FS DO 18 BY 1 STEP 460 0 ;
+ROW ROW_0_3 unithd 65780 10880 N DO 18 BY 1 STEP 460 0 ;
+TRACKS X 230 DO 174 STEP 460 LAYER li1 ;
+TRACKS Y 170 DO 323 STEP 340 LAYER li1 ;
+TRACKS X 170 DO 235 STEP 340 LAYER met1 ;
+TRACKS Y 170 DO 323 STEP 340 LAYER met1 ;
+TRACKS X 230 DO 174 STEP 460 LAYER met2 ;
+TRACKS Y 230 DO 239 STEP 460 LAYER met2 ;
+TRACKS X 340 DO 117 STEP 680 LAYER met3 ;
+TRACKS Y 340 DO 162 STEP 680 LAYER met3 ;
+TRACKS X 460 DO 87 STEP 920 LAYER met4 ;
+TRACKS Y 460 DO 119 STEP 920 LAYER met4 ;
+TRACKS X 1700 DO 23 STEP 3400 LAYER met5 ;
+TRACKS Y 1700 DO 32 STEP 3400 LAYER met5 ;
+GCELLGRID X 0 DO 11 STEP 6900 ;
+GCELLGRID Y 0 DO 15 STEP 6900 ;
+VIAS 2 ;
+    - via4_5_1600_1600_4_4_400_400 + VIARULE M3M4_PR + CUTSIZE 200 200  + LAYERS met3 via3 met4  + CUTSPACING 200 200  + ENCLOSURE 90 100 100 65  + ROWCOL 4 4  ;
+    - via4_5_1600_1000_2_4_400_400 + VIARULE M3M4_PR + CUTSIZE 200 200  + LAYERS met3 via3 met4  + CUTSPACING 200 200  + ENCLOSURE 100 200 100 65  + ROWCOL 2 4  ;
+END VIAS
+NONDEFAULTRULES 1 ;
+    - ndr_safe_spacing
+      + LAYER li1 WIDTH 170
+      + LAYER met1 WIDTH 140
+      + LAYER met2 WIDTH 140
+      + LAYER met3 WIDTH 300 SPACING 1100
+      + LAYER met4 WIDTH 300
+      + LAYER met5 WIDTH 1600
+    ;
+END NONDEFAULTRULES
+COMPONENTS 10 ;
+    - x1 stdp + FIXED ( 5000 85000 ) N ;
+    - x10 current_limit + FIXED ( 58000 60000 ) N ;
+    - x2 stdp + FIXED ( 5000 60000 ) N ;
+    - x3 stdp + FIXED ( 5000 35000 ) N ;
+    - x4 stdp + FIXED ( 5000 10000 ) N ;
+    - x5 stdp + FIXED ( 32000 85000 ) N ;
+    - x6 stdp + FIXED ( 32000 60000 ) N ;
+    - x7 stdp + FIXED ( 32000 35000 ) N ;
+    - x8 stdp + FIXED ( 32000 10000 ) N ;
+    - x9 current_limit + FIXED ( 58000 35000 ) N ;
+END COMPONENTS
+PINS 16 ;
+    - i_post1 + NET i_post1 + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER met2 ( -1250 -210 ) ( 1250 210 )
+        + PLACED ( 78750 26910 ) N ;
+    - i_post2 + NET i_post2 + DIRECTION OUTPUT + USE SIGNAL
+      + PORT
+        + LAYER met2 ( -1250 -210 ) ( 1250 210 )
+        + PLACED ( 78750 82110 ) N ;
+    - nvpost1 + NET nvpost1 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met2 ( -210 -1250 ) ( 210 1250 )
+        + PLACED ( 29670 1250 ) N ;
+    - nvpost2 + NET nvpost2 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met2 ( -210 -1250 ) ( 210 1250 )
+        + PLACED ( 68310 1250 ) N ;
+    - nvpre1 + NET nvpre1 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met2 ( -1250 -210 ) ( 1250 210 )
+        + PLACED ( 1250 89470 ) N ;
+    - nvpre2 + NET nvpre2 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met2 ( -1250 -210 ) ( 1250 210 )
+        + PLACED ( 1250 61870 ) N ;
+    - nvpre3 + NET nvpre3 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met2 ( -1250 -210 ) ( 1250 210 )
+        + PLACED ( 1250 34270 ) N ;
+    - nvpre4 + NET nvpre4 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met2 ( -1250 -210 ) ( 1250 210 )
+        + PLACED ( 1250 6670 ) N ;
+    - vdd + NET vdd + SPECIAL + DIRECTION INOUT + USE POWER
+      + PORT
+        + LAYER met3 ( -45070 -800 ) ( 45070 800 )
+        + LAYER met3 ( -45070 -25800 ) ( 45070 -24200 )
+        + LAYER met3 ( -45070 -50800 ) ( 45070 -49200 )
+        + LAYER met4 ( 19930 -78800 ) ( 21530 29840 )
+        + LAYER met4 ( -5070 -78800 ) ( -3470 29840 )
+        + LAYER met4 ( -30070 -78800 ) ( -28470 29840 )
+        + LAYER met4 ( 40270 -75600 ) ( 41870 26640 )
+        + LAYER met4 ( -41870 -75600 ) ( -40270 26640 )
+        + LAYER met3 ( -41870 25040 ) ( 41870 26640 )
+        + LAYER met3 ( -41870 -75600 ) ( 41870 -74000 )
+        + FIXED ( 39790 78880 ) N ;
+    - vpost1 + NET vpost1 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met2 ( -210 -1250 ) ( 210 1250 )
+        + PLACED ( 10350 1250 ) N ;
+    - vpost2 + NET vpost2 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met2 ( -210 -1250 ) ( 210 1250 )
+        + PLACED ( 48990 1250 ) N ;
+    - vpre1 + NET vpre1 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met2 ( -1250 -210 ) ( 1250 210 )
+        + PLACED ( 1250 103270 ) N ;
+    - vpre2 + NET vpre2 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met2 ( -1250 -210 ) ( 1250 210 )
+        + PLACED ( 1250 75670 ) N ;
+    - vpre3 + NET vpre3 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met2 ( -1250 -210 ) ( 1250 210 )
+        + PLACED ( 1250 48070 ) N ;
+    - vpre4 + NET vpre4 + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met2 ( -1250 -210 ) ( 1250 210 )
+        + PLACED ( 1250 20470 ) N ;
+    - vss + NET vss + SPECIAL + DIRECTION INOUT + USE GROUND
+      + PORT
+        + LAYER met3 ( -45070 -800 ) ( 45070 800 )
+        + LAYER met3 ( -45070 -25800 ) ( 45070 -24200 )
+        + LAYER met3 ( -45070 -50800 ) ( 45070 -49200 )
+        + LAYER met4 ( 23530 -82400 ) ( 25130 26240 )
+        + LAYER met4 ( -1470 -82400 ) ( 130 26240 )
+        + LAYER met4 ( -26470 -82400 ) ( -24870 26240 )
+        + LAYER met4 ( 43470 -82400 ) ( 45070 26240 )
+        + LAYER met4 ( -45070 -82400 ) ( -43470 26240 )
+        + LAYER met3 ( -45070 24640 ) ( 45070 26240 )
+        + LAYER met3 ( -45070 -82400 ) ( 45070 -80800 )
+        + FIXED ( 39790 82480 ) N ;
+END PINS
+SPECIALNETS 2 ;
+    - vdd ( PIN vdd ) + USE POWER
+      + ROUTED met3 0 + SHAPE STRIPE ( 35520 25780 ) via4_5_1600_1000_2_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 35520 50780 ) via4_5_1600_1000_2_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 35520 75780 ) via4_5_1600_1000_2_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 35520 100780 ) via4_5_1600_1000_2_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 10520 25780 ) via4_5_1600_1000_2_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 10520 50780 ) via4_5_1600_1000_2_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 10520 75780 ) via4_5_1600_1000_2_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 10520 100780 ) via4_5_1600_1000_2_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 60520 50350 ) via4_5_1600_1000_2_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 60520 75350 ) via4_5_1600_1000_2_4_400_400
+      NEW met3 1600 + SHAPE STRIPE ( -5280 78880 ) ( 84860 78880 )
+      NEW met3 1600 + SHAPE STRIPE ( -5280 53880 ) ( 84860 53880 )
+      NEW met3 1600 + SHAPE STRIPE ( -5280 28880 ) ( 84860 28880 )
+      NEW met4 1600 + SHAPE STRIPE ( 60520 80 ) ( 60520 108720 )
+      NEW met4 1600 + SHAPE STRIPE ( 35520 80 ) ( 35520 108720 )
+      NEW met4 1600 + SHAPE STRIPE ( 10520 80 ) ( 10520 108720 )
+      NEW met4 1600 + SHAPE RING ( 80860 3280 ) ( 80860 105520 )
+      NEW met4 1600 + SHAPE RING ( -1280 3280 ) ( -1280 105520 )
+      NEW met3 1600 + SHAPE RING ( -2080 104720 ) ( 81660 104720 )
+      NEW met3 1600 + SHAPE RING ( -2080 4080 ) ( 81660 4080 )
+      NEW met3 0 + SHAPE RING ( 80860 104720 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 80860 78880 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 80860 53880 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 80860 28880 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE RING ( 80860 4080 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 60520 104720 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 60520 78880 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 60520 53880 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 60520 28880 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 60520 4080 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 35520 104720 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 35520 78880 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 35520 53880 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 35520 28880 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 35520 4080 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 10520 104720 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 10520 78880 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 10520 53880 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 10520 28880 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 10520 4080 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE RING ( -1280 104720 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( -1280 78880 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( -1280 53880 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( -1280 28880 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE RING ( -1280 4080 ) via4_5_1600_1600_4_4_400_400 ;
+    - vss ( PIN vss ) + USE GROUND
+      + ROUTED met3 0 + SHAPE STRIPE ( 39120 10750 ) via4_5_1600_1000_2_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 39120 35750 ) via4_5_1600_1000_2_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 39120 60750 ) via4_5_1600_1000_2_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 39120 85750 ) via4_5_1600_1000_2_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 14120 10750 ) via4_5_1600_1000_2_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 14120 35750 ) via4_5_1600_1000_2_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 14120 60750 ) via4_5_1600_1000_2_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 14120 85750 ) via4_5_1600_1000_2_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 64120 35750 ) via4_5_1600_1000_2_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 64120 60750 ) via4_5_1600_1000_2_4_400_400
+      NEW met3 1600 + SHAPE STRIPE ( -5280 82480 ) ( 84860 82480 )
+      NEW met3 1600 + SHAPE STRIPE ( -5280 57480 ) ( 84860 57480 )
+      NEW met3 1600 + SHAPE STRIPE ( -5280 32480 ) ( 84860 32480 )
+      NEW met4 1600 + SHAPE STRIPE ( 64120 80 ) ( 64120 108720 )
+      NEW met4 1600 + SHAPE STRIPE ( 39120 80 ) ( 39120 108720 )
+      NEW met4 1600 + SHAPE STRIPE ( 14120 80 ) ( 14120 108720 )
+      NEW met4 1600 + SHAPE RING ( 84060 80 ) ( 84060 108720 )
+      NEW met4 1600 + SHAPE RING ( -4480 80 ) ( -4480 108720 )
+      NEW met3 1600 + SHAPE RING ( -5280 107920 ) ( 84860 107920 )
+      NEW met3 1600 + SHAPE RING ( -5280 880 ) ( 84860 880 )
+      NEW met3 0 + SHAPE RING ( 84060 107920 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 84060 82480 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 84060 57480 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 84060 32480 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE RING ( 84060 880 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 64120 107920 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 64120 82480 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 64120 57480 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 64120 32480 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 64120 880 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 39120 107920 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 39120 82480 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 39120 57480 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 39120 32480 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 39120 880 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 14120 107920 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 14120 82480 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 14120 57480 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 14120 32480 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( 14120 880 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE RING ( -4480 107920 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( -4480 82480 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( -4480 57480 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE STRIPE ( -4480 32480 ) via4_5_1600_1600_4_4_400_400
+      NEW met3 0 + SHAPE RING ( -4480 880 ) via4_5_1600_1600_4_4_400_400 ;
+END SPECIALNETS
+NETS 18 ;
+    - i_post1 ( PIN i_post1 ) ( x9 ifwd ) + USE SIGNAL + NONDEFAULTRULE ndr_safe_spacing
+      + ROUTED met2 ( 72910 26860 ) ( 77050 * )
+      NEW met2 ( 77050 26860 ) ( * 27540 )
+      NEW met2 ( 77050 27540 ) ( 77510 * )
+      NEW met2 ( 77510 26860 0 ) ( * 27540 )
+      NEW met2 ( 70610 40460 0 ) ( 72910 * )
+      NEW met2 ( 72910 26860 ) ( * 40460 ) ;
+    - i_post2 ( PIN i_post2 ) ( x10 ifwd ) + USE SIGNAL + NONDEFAULTRULE ndr_safe_spacing
+      + ROUTED met2 ( 77510 82110 0 ) ( * 82620 )
+      NEW met2 ( 77050 82620 ) ( 77510 * )
+      NEW met2 ( 77050 82110 ) ( * 82620 )
+      NEW met2 ( 75210 82110 ) ( 77050 * )
+      NEW met2 ( 75210 65620 ) ( * 82110 )
+      NEW met2 ( 70610 65620 0 ) ( 75210 * ) ;
+    - net7 ( x9 i_sum ) ( x4 i_post ) ( x3 i_post ) ( x2 i_post ) ( x1 i_post ) + USE SIGNAL + NONDEFAULTRULE ndr_safe_spacing
+      + ROUTED met2 ( 28290 41140 0 ) ( * 65620 0 )
+      NEW met2 ( 27830 65620 0 ) ( * 90780 0 )
+      NEW met2 ( 28290 15980 0 ) ( * 40460 0 )
+      NEW met2 ( 61870 47090 ) ( * 47260 )
+      NEW met3 ( 28290 47260 ) ( 61870 * )
+      NEW met2 ( 28290 47260 ) M2M3_PR
+      NEW met2 ( 61870 47260 ) M2M3_PR
+      NEW met1 ( 61870 47090 ) M1M2_PR ;
+    - net8 ( x8 i_post ) ( x7 i_post ) ( x6 i_post ) ( x5 i_post ) ( x10 i_sum ) + USE SIGNAL + NONDEFAULTRULE ndr_safe_spacing
+      + ROUTED met2 ( 54970 65620 0 ) ( * 69020 )
+      NEW met3 ( 54970 69020 ) ( 69230 * )
+      NEW met2 ( 69230 69020 ) ( * 72250 )
+      NEW met2 ( 54970 41140 0 ) ( * 65620 0 )
+      NEW met2 ( 54970 15980 0 ) ( * 40460 0 )
+      NEW met2 ( 54970 69020 ) ( * 90780 0 )
+      NEW met2 ( 54970 69020 ) M2M3_PR
+      NEW met2 ( 69230 69020 ) M2M3_PR
+      NEW met1 ( 69230 72250 ) M1M2_PR ;
+    - nvpost1 ( PIN nvpost1 ) ( x4 nvpost ) ( x3 nvpost ) ( x2 nvpost ) ( x1 nvpost ) + USE SIGNAL + NONDEFAULTRULE ndr_safe_spacing
+      + ROUTED met2 ( 13570 6460 ) ( * 20230 )
+      NEW met3 ( 13570 6460 ) ( 29670 * )
+      NEW met2 ( 29670 2380 0 ) ( * 6460 )
+      NEW met2 ( 11270 45220 0 ) ( * 70380 0 )
+      NEW met2 ( 11270 20060 0 ) ( * 45220 0 )
+      NEW met2 ( 11270 70380 0 ) ( * 94860 0 )
+      NEW met1 ( 13570 20230 ) M1M2_PR
+      NEW met2 ( 13570 6460 ) M2M3_PR
+      NEW met2 ( 29670 6460 ) M2M3_PR ;
+    - nvpost2 ( PIN nvpost2 ) ( x8 nvpost ) ( x7 nvpost ) ( x6 nvpost ) ( x5 nvpost ) + USE SIGNAL + NONDEFAULTRULE ndr_safe_spacing
+      + ROUTED met2 ( 40710 18020 ) ( * 20230 )
+      NEW met3 ( 40710 18020 ) ( 68310 * )
+      NEW met2 ( 68310 2380 0 ) ( * 18020 )
+      NEW met2 ( 38410 45220 0 ) ( * 70380 0 )
+      NEW met2 ( 38410 20060 0 ) ( * 45220 0 )
+      NEW met2 ( 38410 70380 0 ) ( * 94860 0 )
+      NEW met1 ( 40710 20230 ) M1M2_PR
+      NEW met2 ( 40710 18020 ) M2M3_PR
+      NEW met2 ( 68310 18020 ) M2M3_PR ;
+    - nvpre1 ( PIN nvpre1 ) ( x5 nvpre ) ( x1 nvpre ) + USE SIGNAL + NONDEFAULTRULE ndr_safe_spacing
+      + ROUTED met3 ( 5750 94860 ) ( 32430 * )
+      NEW met2 ( 2070 89420 0 ) ( * 94860 )
+      NEW met3 ( 2070 94860 ) ( 5750 * )
+      NEW met2 ( 5750 94860 ) M2M3_PR_MR
+      NEW met2 ( 32430 94860 ) M2M3_PR_MR
+      NEW met2 ( 2070 94860 ) M2M3_PR ;
+    - nvpre2 ( PIN nvpre2 ) ( x6 nvpre ) ( x2 nvpre ) + USE SIGNAL + NONDEFAULTRULE ndr_safe_spacing
+      + ROUTED met3 ( 5750 70380 ) ( 32430 * )
+      NEW met2 ( 1610 61880 0 ) ( * 70380 )
+      NEW met3 ( 1610 70380 ) ( 5750 * )
+      NEW met2 ( 5750 70380 ) M2M3_PR_M
+      NEW met2 ( 32430 70380 ) M2M3_PR_M
+      NEW met2 ( 1610 70380 ) M2M3_PR ;
+    - nvpre3 ( PIN nvpre3 ) ( x7 nvpre ) ( x3 nvpre ) + USE SIGNAL + NONDEFAULTRULE ndr_safe_spacing
+      + ROUTED met3 ( 5750 45220 ) ( 32430 * )
+      NEW met2 ( 2070 40460 ) ( 2530 * )
+      NEW met2 ( 2530 40460 ) ( * 45220 )
+      NEW met2 ( 2530 45220 ) ( 5290 * 0 )
+      NEW met2 ( 2070 34340 0 ) ( * 40460 )
+      NEW met2 ( 5750 45220 ) M2M3_PR_M
+      NEW met2 ( 32430 45220 ) M2M3_PR_M ;
+    - nvpre4 ( PIN nvpre4 ) ( x8 nvpre ) ( x4 nvpre ) + USE SIGNAL + NONDEFAULTRULE ndr_safe_spacing
+      + ROUTED met3 ( 5750 20060 ) ( 32430 * )
+      NEW met2 ( 1610 6800 0 ) ( * 12580 )
+      NEW met2 ( 1610 12580 ) ( 2990 * )
+      NEW met2 ( 2990 12580 ) ( * 20060 )
+      NEW met2 ( 2990 20060 ) ( 5290 * 0 )
+      NEW met2 ( 5750 20060 ) M2M3_PR_M
+      NEW met2 ( 32430 20060 ) M2M3_PR_M ;
+    - vdd ( PIN vdd ) ( x9 vdd ) ( x8 vdd ) ( x7 vdd ) ( x6 vdd ) ( x5 vdd ) ( x4 vdd )
+      ( x3 vdd ) ( x2 vdd ) ( x10 vdd ) ( x1 vdd ) + USE POWER + NONDEFAULTRULE ndr_safe_spacing ;
+    - vpost1 ( PIN vpost1 ) ( x4 vpost ) ( x3 vpost ) ( x2 vpost ) ( x1 vpost ) + USE SIGNAL + NONDEFAULTRULE ndr_safe_spacing
+      + ROUTED met2 ( 10350 2380 0 ) ( * 3060 )
+      NEW met2 ( 9890 3060 ) ( 10350 * )
+      NEW met2 ( 9890 2380 ) ( * 3060 )
+      NEW met2 ( 8970 2380 ) ( 9890 * )
+      NEW met2 ( 8970 2380 ) ( * 13260 )
+      NEW met2 ( 7590 13260 0 ) ( 8970 * )
+      NEW met2 ( 7590 39100 0 ) ( * 63580 0 )
+      NEW met2 ( 7590 13940 0 ) ( * 38420 0 )
+      NEW met2 ( 7590 63580 0 ) ( * 88740 0 ) ;
+    - vpost2 ( PIN vpost2 ) ( x8 vpost ) ( x7 vpost ) ( x6 vpost ) ( x5 vpost ) + USE SIGNAL + NONDEFAULTRULE ndr_safe_spacing
+      + ROUTED met2 ( 34270 8500 ) ( * 13260 0 )
+      NEW met2 ( 34270 39100 0 ) ( * 63580 0 )
+      NEW met2 ( 34270 13940 0 ) ( * 38420 0 )
+      NEW met2 ( 34270 63580 0 ) ( * 88740 0 )
+      NEW met2 ( 48990 2380 0 ) ( * 8500 )
+      NEW met3 ( 34270 8500 ) ( 48990 * )
+      NEW met2 ( 34270 8500 ) M2M3_PR
+      NEW met2 ( 48990 8500 ) M2M3_PR ;
+    - vpre1 ( PIN vpre1 ) ( x5 vpre ) ( x1 vpre ) + USE SIGNAL + NONDEFAULTRULE ndr_safe_spacing
+      + ROUTED met2 ( 14490 88570 ) ( * 89420 )
+      NEW met3 ( 3450 89420 ) ( 14490 * )
+      NEW met2 ( 3450 89420 ) ( * 103360 )
+      NEW met2 ( 2530 103360 ) ( 3450 * )
+      NEW met2 ( 2530 103020 ) ( * 103360 )
+      NEW met2 ( 2070 103020 ) ( 2530 * )
+      NEW met2 ( 2070 103020 ) ( * 103360 0 )
+      NEW met2 ( 41630 88570 ) ( * 88740 )
+      NEW met3 ( 19550 88740 ) ( 41630 * )
+      NEW met1 ( 14490 88570 ) M1M2_PR
+      NEW met2 ( 14490 89420 ) M2M3_PR
+      NEW met2 ( 3450 89420 ) M2M3_PR
+      NEW met2 ( 19550 88740 ) M2M3_PR_M
+      NEW met2 ( 41630 88740 ) M2M3_PR
+      NEW met1 ( 41630 88570 ) M1M2_PR ;
+    - vpre2 ( PIN vpre2 ) ( x6 vpre ) ( x2 vpre ) + USE SIGNAL + NONDEFAULTRULE ndr_safe_spacing
+      + ROUTED met2 ( 14490 63750 ) ( * 67660 )
+      NEW met3 ( 2070 67660 ) ( 14490 * )
+      NEW met2 ( 2070 67660 ) ( * 75670 0 )
+      NEW met2 ( 41630 63580 ) ( * 63750 )
+      NEW met3 ( 19550 63580 ) ( 41630 * )
+      NEW met1 ( 14490 63750 ) M1M2_PR
+      NEW met2 ( 14490 67660 ) M2M3_PR
+      NEW met2 ( 2070 67660 ) M2M3_PR
+      NEW met2 ( 19550 63580 ) M2M3_PR_M
+      NEW met2 ( 41630 63580 ) M2M3_PR
+      NEW met1 ( 41630 63750 ) M1M2_PR ;
+    - vpre3 ( PIN vpre3 ) ( x7 vpre ) ( x3 vpre ) + USE SIGNAL + NONDEFAULTRULE ndr_safe_spacing
+      + ROUTED met2 ( 14490 38590 ) ( * 41140 )
+      NEW met3 ( 2070 41140 ) ( 14490 * )
+      NEW met2 ( 2070 41140 ) ( * 47940 0 )
+      NEW met2 ( 41630 38420 ) ( * 38590 )
+      NEW met3 ( 19550 38420 ) ( 41630 * )
+      NEW met1 ( 14490 38590 ) M1M2_PR
+      NEW met2 ( 14490 41140 ) M2M3_PR
+      NEW met2 ( 2070 41140 ) M2M3_PR
+      NEW met2 ( 19550 38420 ) M2M3_PR_M
+      NEW met2 ( 41630 38420 ) M2M3_PR
+      NEW met1 ( 41630 38590 ) M1M2_PR ;
+    - vpre4 ( PIN vpre4 ) ( x8 vpre ) ( x4 vpre ) + USE SIGNAL + NONDEFAULTRULE ndr_safe_spacing
+      + ROUTED met2 ( 14490 13260 ) ( * 13770 )
+      NEW met3 ( 2070 13260 ) ( 14490 * )
+      NEW met2 ( 2070 13260 ) ( * 20400 0 )
+      NEW met2 ( 41630 13260 ) ( * 13770 )
+      NEW met3 ( 19550 13260 ) ( 41630 * )
+      NEW met1 ( 14490 13770 ) M1M2_PR
+      NEW met2 ( 14490 13260 ) M2M3_PR
+      NEW met2 ( 2070 13260 ) M2M3_PR
+      NEW met2 ( 19550 13260 ) M2M3_PR_MR
+      NEW met2 ( 41630 13260 ) M2M3_PR
+      NEW met1 ( 41630 13770 ) M1M2_PR ;
+    - vss ( PIN vss ) ( x9 vss ) ( x8 vss ) ( x7 vss ) ( x6 vss ) ( x5 vss ) ( x4 vss )
+      ( x3 vss ) ( x2 vss ) ( x10 vss ) ( x1 vss ) + USE GROUND + NONDEFAULTRULE ndr_safe_spacing ;
+END NETS
+END DESIGN

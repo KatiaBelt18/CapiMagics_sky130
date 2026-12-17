@@ -1,0 +1,388 @@
+*SPEF "ieee 1481-1999"
+*DESIGN "stdp_4x2"
+*DATE "03:11:32 Friday November 20, 2026"
+*VENDOR "The OpenROAD Project"
+*PROGRAM "OpenROAD"
+*VERSION "26Q1-1024-gdcf36133a"
+*DESIGN_FLOW "NAME_SCOPE LOCAL" "PIN_CAP NONE"
+*DIVIDER /
+*DELIMITER :
+*BUS_DELIMITER []
+*T_UNIT 1 NS
+*C_UNIT 1 PF
+*R_UNIT 1 OHM
+*L_UNIT 1 HENRY
+
+*NAME_MAP
+*1 i_post1
+*2 i_post2
+*3 nvpost1
+*4 nvpost2
+*5 nvpre1
+*6 nvpre2
+*7 nvpre3
+*8 nvpre4
+*10 vpost1
+*11 vpost2
+*12 vpre1
+*13 vpre2
+*14 vpre3
+*15 vpre4
+*17 net7
+*18 net8
+*19 x1
+*20 x10
+*21 x2
+*22 x3
+*23 x4
+*24 x5
+*25 x6
+*26 x7
+*27 x8
+*28 x9
+
+*PORTS
+i_post1 O
+i_post2 O
+nvpost1 I
+nvpost2 I
+nvpre1 I
+nvpre2 I
+nvpre3 I
+nvpre4 I
+vpost1 I
+vpost2 I
+vpre1 I
+vpre2 I
+vpre3 I
+vpre4 I
+
+*D_NET *1 0.00207565
+*CONN
+*P i_post1 O
+*I *28:ifwd I *D current_limit
+*CAP
+1 i_post1 0.00103782
+2 *28:ifwd 0.00103782
+*RES
+1 i_post1 *28:ifwd 23.3657 
+*END
+
+*D_NET *2 0.00243777
+*CONN
+*P i_post2 O
+*I *20:ifwd I *D current_limit
+*CAP
+1 i_post2 0.00121889
+2 *20:ifwd 0.00121889
+*RES
+1 i_post2 *20:ifwd 26.0068 
+*END
+
+*D_NET *3 0.0111795
+*CONN
+*P nvpost1 I
+*I *19:nvpost I *D stdp
+*I *21:nvpost I *D stdp
+*I *22:nvpost I *D stdp
+*I *23:nvpost I *D stdp
+*CAP
+1 nvpost1 0.00188962
+2 *19:nvpost 0.00121822
+3 *21:nvpost 0.00245507
+4 *22:nvpost 0.00247013
+5 *23:nvpost 0.00123328
+6 *3:14 0.00188962
+7 *19:nvpost *19:vpost 0
+8 *19:nvpost *12:22 0
+9 *21:nvpost *19:vpost 0
+10 *21:nvpost *21:vpost 0
+11 *21:nvpost *21:vpre 0
+12 *22:nvpost *21:vpost 0
+13 *22:nvpost *22:vpost 0
+14 *22:nvpost *22:vpre 0
+15 *3:14 *23:vpost 0
+16 *3:14 *23:vpre 2.35658e-05
+17 *3:14 *27:vpre 0
+*RES
+1 nvpost1 *3:14 37.7663 
+2 *3:14 *23:nvpost 15 
+3 *23:nvpost *22:nvpost 26.0586 
+4 *22:nvpost *21:nvpost 26.0586 
+5 *21:nvpost *19:nvpost 25.3543 
+*END
+
+*D_NET *4 0.0123114
+*CONN
+*P nvpost2 I
+*I *24:nvpost I *D stdp
+*I *25:nvpost I *D stdp
+*I *26:nvpost I *D stdp
+*I *27:nvpost I *D stdp
+*CAP
+1 nvpost2 0.00247635
+2 *24:nvpost 0.00121027
+3 *25:nvpost 0.00245168
+4 *26:nvpost 0.00246906
+5 *27:nvpost 0.00122764
+6 *4:14 0.00247635
+7 *24:nvpost *24:vpost 0
+8 *25:nvpost *24:vpost 0
+9 *25:nvpost *25:vpost 0
+10 *26:nvpost *26:vpost 0
+11 *4:14 *27:vpre 0
+*RES
+1 nvpost2 *4:14 39.913 
+2 *4:14 *27:nvpost 15 
+3 *27:nvpost *26:nvpost 26.0586 
+4 *26:nvpost *25:nvpost 26.0586 
+5 *25:nvpost *24:nvpost 25.3543 
+*END
+
+*D_NET *5 0.00404298
+*CONN
+*P nvpre1 I
+*I *24:nvpre I *D stdp
+*I *19:nvpre I *D stdp
+*CAP
+1 nvpre1 0.000391171
+2 *24:nvpre 0.00154949
+3 *19:nvpre 0
+4 *5:10 0.00194066
+5 *24:nvpre *24:vpre 0
+6 *24:nvpre *12:22 0
+7 *5:10 *12:22 0.000161656
+*RES
+1 nvpre1 *5:10 14.4497 
+2 *5:10 *19:nvpre 8 
+3 *5:10 *24:nvpre 13.0363 
+*END
+
+*D_NET *6 0.00456215
+*CONN
+*P nvpre2 I
+*I *25:nvpre I *D stdp
+*I *21:nvpre I *D stdp
+*CAP
+1 nvpre2 0.00053052
+2 *25:nvpre 0.00148379
+3 *21:nvpre 0
+4 *6:10 0.00201431
+5 *25:nvpre *21:vpre 0.000202722
+6 *25:nvpre *25:vpre 0
+7 *6:10 *21:vpre 0.000330808
+*RES
+1 nvpre2 *6:10 17.7049 
+2 *6:10 *21:nvpre 8 
+3 *6:10 *25:nvpre 13.0363 
+*END
+
+*D_NET *7 0.00469932
+*CONN
+*P nvpre3 I
+*I *26:nvpre I *D stdp
+*I *22:nvpre I *D stdp
+*CAP
+1 nvpre3 0.000592361
+2 *26:nvpre 0.00151096
+3 *22:nvpre 0.00210332
+4 *22:nvpre *22:vpre 0.000342359
+5 *26:nvpre *22:vpre 0
+6 *26:nvpre *26:vpre 0
+7 *26:nvpre *17:13 0.000150316
+*RES
+1 nvpre3 *22:nvpre 15.0386 
+2 *22:nvpre *26:nvpre 21.0363 
+*END
+
+*D_NET *8 0.00480591
+*CONN
+*P nvpre4 I
+*I *27:nvpre I *D stdp
+*I *23:nvpre I *D stdp
+*CAP
+1 nvpre4 0.000692746
+2 *27:nvpre 0.00156151
+3 *23:nvpre 0.00225426
+4 *23:nvpre *22:vpost 0
+5 *23:nvpre *23:vpre 0.000297391
+6 *27:nvpre *23:vpre 0
+7 *27:nvpre *27:vpre 0
+*RES
+1 nvpre4 *23:nvpre 17.98 
+2 *23:nvpre *27:nvpre 21.0363 
+*END
+
+*D_NET *10 0.00869687
+*CONN
+*P vpost1 I
+*I *19:vpost I *D stdp
+*I *21:vpost I *D stdp
+*I *22:vpost I *D stdp
+*I *23:vpost I *D stdp
+*CAP
+1 vpost1 0.00071671
+2 *19:vpost 0.00124364
+3 *21:vpost 0.00244507
+4 *22:vpost 0.00238809
+5 *23:vpost 0.00190337
+6 *19:nvpost *19:vpost 0
+7 *21:nvpost *19:vpost 0
+8 *21:nvpost *21:vpost 0
+9 *22:nvpost *21:vpost 0
+10 *22:nvpost *22:vpost 0
+11 *23:nvpre *22:vpost 0
+12 *3:14 *23:vpost 0
+*RES
+1 vpost1 *23:vpost 16.2607 
+2 *23:vpost *22:vpost 25.3543 
+3 *22:vpost *21:vpost 25.3543 
+4 *21:vpost *19:vpost 26.0586 
+*END
+
+*D_NET *11 0.0103106
+*CONN
+*P vpost2 I
+*I *24:vpost I *D stdp
+*I *25:vpost I *D stdp
+*I *26:vpost I *D stdp
+*I *27:vpost I *D stdp
+*CAP
+1 vpost2 0.00151541
+2 *24:vpost 0.00124143
+3 *25:vpost 0.00244618
+4 *26:vpost 0.00239846
+5 *27:vpost 0.00270913
+6 *27:vpost *27:vpre 0
+7 *24:nvpost *24:vpost 0
+8 *25:nvpost *24:vpost 0
+9 *25:nvpost *25:vpost 0
+10 *26:nvpost *26:vpost 0
+*RES
+1 vpost2 *27:vpost 30.2173 
+2 *27:vpost *26:vpost 25.3543 
+3 *26:vpost *25:vpost 25.3543 
+4 *25:vpost *24:vpost 26.0586 
+*END
+
+*D_NET *12 0.00581292
+*CONN
+*P vpre1 I
+*I *24:vpre I *D stdp
+*I *19:vpre I *D stdp
+*CAP
+1 vpre1 0.00146227
+2 *24:vpre 0.00136336
+3 *19:vpre 0.00136336
+4 *12:22 0.00146227
+5 *19:nvpost *12:22 0
+6 *24:nvpre *24:vpre 0
+7 *24:nvpre *12:22 0
+8 *5:10 *12:22 0.000161656
+*RES
+1 vpre1 *12:22 36.3661 
+2 *12:22 *19:vpre 15 
+3 *19:vpre *24:vpre 35.4987 
+*END
+
+*D_NET *13 0.00571244
+*CONN
+*P vpre2 I
+*I *25:vpre I *D stdp
+*I *21:vpre I *D stdp
+*CAP
+1 vpre2 0.00122609
+2 *25:vpre 0.00136336
+3 *21:vpre 0.00258945
+4 *21:nvpost *21:vpre 0
+5 *25:nvpre *21:vpre 0.000202722
+6 *25:nvpre *25:vpre 0
+7 *6:10 *21:vpre 0.000330808
+*RES
+1 vpre2 *21:vpre 45.9376 
+2 *21:vpre *25:vpre 35.4987 
+*END
+
+*D_NET *14 0.00554571
+*CONN
+*P vpre3 I
+*I *26:vpre I *D stdp
+*I *22:vpre I *D stdp
+*CAP
+1 vpre3 0.00123831
+2 *26:vpre 0.00136336
+3 *22:vpre 0.00260168
+4 *22:nvpost *22:vpre 0
+5 *22:nvpre *22:vpre 0.000342359
+6 *26:nvpre *22:vpre 0
+7 *26:nvpre *26:vpre 0
+*RES
+1 vpre3 *22:vpre 43.2758 
+2 *22:vpre *26:vpre 35.4987 
+*END
+
+*D_NET *15 0.00542802
+*CONN
+*P vpre4 I
+*I *27:vpre I *D stdp
+*I *23:vpre I *D stdp
+*CAP
+1 vpre4 0.00119587
+2 *27:vpre 0.00135766
+3 *23:vpre 0.00255353
+4 *23:nvpre *23:vpre 0.000297391
+5 *27:vpost *27:vpre 0
+6 *27:nvpre *23:vpre 0
+7 *27:nvpre *27:vpre 0
+8 *3:14 *23:vpre 2.35658e-05
+9 *3:14 *27:vpre 0
+10 *4:14 *27:vpre 0
+*RES
+1 vpre4 *23:vpre 41.5151 
+2 *23:vpre *27:vpre 35.8508 
+*END
+
+*D_NET *17 0.0114595
+*CONN
+*I *19:i_post I *D stdp
+*I *23:i_post I *D stdp
+*I *21:i_post I *D stdp
+*I *22:i_post I *D stdp
+*I *28:i_sum I *D current_limit
+*CAP
+1 *19:i_post 0.00124364
+2 *23:i_post 0.00120143
+3 *21:i_post 0.00216608
+4 *22:i_post 0.00150045
+5 *28:i_sum 0.00198807
+6 *17:13 0.00320953
+7 *26:nvpre *17:13 0.000150316
+*RES
+1 *28:i_sum *17:13 37.6453 
+2 *17:13 *22:i_post 6.41107 
+3 *17:13 *21:i_post 19.0882 
+4 *22:i_post *23:i_post 25.3543 
+5 *21:i_post *19:i_post 26.0586 
+*END
+
+*D_NET *18 0.00943625
+*CONN
+*I *24:i_post I *D stdp
+*I *20:i_sum I *D current_limit
+*I *25:i_post I *D stdp
+*I *26:i_post I *D stdp
+*I *27:i_post I *D stdp
+*CAP
+1 *24:i_post 0.00107671
+2 *20:i_sum 0.00109697
+3 *25:i_post 0.00135436
+4 *26:i_post 0.00238017
+5 *27:i_post 0.00119008
+6 *18:21 0.00233796
+*RES
+1 *27:i_post *26:i_post 25.3543 
+2 *26:i_post *25:i_post 25.3543 
+3 *25:i_post *18:21 3.59393 
+4 *18:21 *20:i_sum 37.2082 
+5 *18:21 *24:i_post 22.6096 
+*END

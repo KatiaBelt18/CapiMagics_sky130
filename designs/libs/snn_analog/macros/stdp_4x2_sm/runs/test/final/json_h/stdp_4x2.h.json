@@ -1,0 +1,508 @@
+{
+  "creator": "Yosys 0.64 (git sha1 6d2c445ae, g++ 13.3.0-6ubuntu2~24.04.1 -fPIC -O3)",
+  "modules": {
+    "stdp_4x2": {
+      "attributes": {
+        "hdlname": "stdp_4x2",
+        "top": "00000000000000000000000000000001",
+        "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:1.1-136.10"
+      },
+      "ports": {
+        "vdd": {
+          "direction": "inout",
+          "bits": [ 2 ]
+        },
+        "vss": {
+          "direction": "inout",
+          "bits": [ 3 ]
+        },
+        "nvpre1": {
+          "direction": "input",
+          "bits": [ 4 ]
+        },
+        "vpre1": {
+          "direction": "input",
+          "bits": [ 5 ]
+        },
+        "vpre2": {
+          "direction": "input",
+          "bits": [ 6 ]
+        },
+        "nvpre2": {
+          "direction": "input",
+          "bits": [ 7 ]
+        },
+        "vpre3": {
+          "direction": "input",
+          "bits": [ 8 ]
+        },
+        "nvpre3": {
+          "direction": "input",
+          "bits": [ 9 ]
+        },
+        "vpre4": {
+          "direction": "input",
+          "bits": [ 10 ]
+        },
+        "nvpre4": {
+          "direction": "input",
+          "bits": [ 11 ]
+        },
+        "vpost1": {
+          "direction": "input",
+          "bits": [ 12 ]
+        },
+        "nvpost1": {
+          "direction": "input",
+          "bits": [ 13 ]
+        },
+        "vpost2": {
+          "direction": "input",
+          "bits": [ 14 ]
+        },
+        "nvpost2": {
+          "direction": "input",
+          "bits": [ 15 ]
+        },
+        "i_post1": {
+          "direction": "output",
+          "bits": [ 16 ]
+        },
+        "i_post2": {
+          "direction": "output",
+          "bits": [ 17 ]
+        }
+      },
+      "cells": {
+        "x1": {
+          "hide_name": 0,
+          "type": "stdp",
+          "parameters": {
+          },
+          "attributes": {
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:26.10-36.6"
+          },
+          "port_directions": {
+            "BE": "inout",
+            "TE": "inout",
+            "i_post": "output",
+            "nvpost": "input",
+            "nvpre": "input",
+            "vdd": "inout",
+            "vpost": "input",
+            "vpre": "input",
+            "vss": "inout"
+          },
+          "connections": {
+            "BE": [ ],
+            "TE": [ ],
+            "i_post": [ 18 ],
+            "nvpost": [ 13 ],
+            "nvpre": [ 4 ],
+            "vdd": [ 2 ],
+            "vpost": [ 12 ],
+            "vpre": [ 5 ],
+            "vss": [ 3 ]
+          }
+        },
+        "x10": {
+          "hide_name": 0,
+          "type": "current_limit",
+          "parameters": {
+          },
+          "attributes": {
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:129.19-134.6"
+          },
+          "port_directions": {
+            "i_sum": "input",
+            "ifwd": "output",
+            "vdd": "inout",
+            "vss": "inout"
+          },
+          "connections": {
+            "i_sum": [ 19 ],
+            "ifwd": [ 17 ],
+            "vdd": [ 2 ],
+            "vss": [ 3 ]
+          }
+        },
+        "x2": {
+          "hide_name": 0,
+          "type": "stdp",
+          "parameters": {
+          },
+          "attributes": {
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:38.10-48.6"
+          },
+          "port_directions": {
+            "BE": "inout",
+            "TE": "inout",
+            "i_post": "output",
+            "nvpost": "input",
+            "nvpre": "input",
+            "vdd": "inout",
+            "vpost": "input",
+            "vpre": "input",
+            "vss": "inout"
+          },
+          "connections": {
+            "BE": [ ],
+            "TE": [ ],
+            "i_post": [ 18 ],
+            "nvpost": [ 13 ],
+            "nvpre": [ 7 ],
+            "vdd": [ 2 ],
+            "vpost": [ 12 ],
+            "vpre": [ 6 ],
+            "vss": [ 3 ]
+          }
+        },
+        "x3": {
+          "hide_name": 0,
+          "type": "stdp",
+          "parameters": {
+          },
+          "attributes": {
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:50.10-60.6"
+          },
+          "port_directions": {
+            "BE": "inout",
+            "TE": "inout",
+            "i_post": "output",
+            "nvpost": "input",
+            "nvpre": "input",
+            "vdd": "inout",
+            "vpost": "input",
+            "vpre": "input",
+            "vss": "inout"
+          },
+          "connections": {
+            "BE": [ ],
+            "TE": [ ],
+            "i_post": [ 18 ],
+            "nvpost": [ 13 ],
+            "nvpre": [ 9 ],
+            "vdd": [ 2 ],
+            "vpost": [ 12 ],
+            "vpre": [ 8 ],
+            "vss": [ 3 ]
+          }
+        },
+        "x4": {
+          "hide_name": 0,
+          "type": "stdp",
+          "parameters": {
+          },
+          "attributes": {
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:62.10-72.6"
+          },
+          "port_directions": {
+            "BE": "inout",
+            "TE": "inout",
+            "i_post": "output",
+            "nvpost": "input",
+            "nvpre": "input",
+            "vdd": "inout",
+            "vpost": "input",
+            "vpre": "input",
+            "vss": "inout"
+          },
+          "connections": {
+            "BE": [ ],
+            "TE": [ ],
+            "i_post": [ 18 ],
+            "nvpost": [ 13 ],
+            "nvpre": [ 11 ],
+            "vdd": [ 2 ],
+            "vpost": [ 12 ],
+            "vpre": [ 10 ],
+            "vss": [ 3 ]
+          }
+        },
+        "x5": {
+          "hide_name": 0,
+          "type": "stdp",
+          "parameters": {
+          },
+          "attributes": {
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:74.10-84.6"
+          },
+          "port_directions": {
+            "BE": "inout",
+            "TE": "inout",
+            "i_post": "output",
+            "nvpost": "input",
+            "nvpre": "input",
+            "vdd": "inout",
+            "vpost": "input",
+            "vpre": "input",
+            "vss": "inout"
+          },
+          "connections": {
+            "BE": [ ],
+            "TE": [ ],
+            "i_post": [ 19 ],
+            "nvpost": [ 15 ],
+            "nvpre": [ 4 ],
+            "vdd": [ 2 ],
+            "vpost": [ 14 ],
+            "vpre": [ 5 ],
+            "vss": [ 3 ]
+          }
+        },
+        "x6": {
+          "hide_name": 0,
+          "type": "stdp",
+          "parameters": {
+          },
+          "attributes": {
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:86.10-96.6"
+          },
+          "port_directions": {
+            "BE": "inout",
+            "TE": "inout",
+            "i_post": "output",
+            "nvpost": "input",
+            "nvpre": "input",
+            "vdd": "inout",
+            "vpost": "input",
+            "vpre": "input",
+            "vss": "inout"
+          },
+          "connections": {
+            "BE": [ ],
+            "TE": [ ],
+            "i_post": [ 19 ],
+            "nvpost": [ 15 ],
+            "nvpre": [ 7 ],
+            "vdd": [ 2 ],
+            "vpost": [ 14 ],
+            "vpre": [ 6 ],
+            "vss": [ 3 ]
+          }
+        },
+        "x7": {
+          "hide_name": 0,
+          "type": "stdp",
+          "parameters": {
+          },
+          "attributes": {
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:98.10-108.6"
+          },
+          "port_directions": {
+            "BE": "inout",
+            "TE": "inout",
+            "i_post": "output",
+            "nvpost": "input",
+            "nvpre": "input",
+            "vdd": "inout",
+            "vpost": "input",
+            "vpre": "input",
+            "vss": "inout"
+          },
+          "connections": {
+            "BE": [ ],
+            "TE": [ ],
+            "i_post": [ 19 ],
+            "nvpost": [ 15 ],
+            "nvpre": [ 9 ],
+            "vdd": [ 2 ],
+            "vpost": [ 14 ],
+            "vpre": [ 8 ],
+            "vss": [ 3 ]
+          }
+        },
+        "x8": {
+          "hide_name": 0,
+          "type": "stdp",
+          "parameters": {
+          },
+          "attributes": {
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:110.10-120.6"
+          },
+          "port_directions": {
+            "BE": "inout",
+            "TE": "inout",
+            "i_post": "output",
+            "nvpost": "input",
+            "nvpre": "input",
+            "vdd": "inout",
+            "vpost": "input",
+            "vpre": "input",
+            "vss": "inout"
+          },
+          "connections": {
+            "BE": [ ],
+            "TE": [ ],
+            "i_post": [ 19 ],
+            "nvpost": [ 15 ],
+            "nvpre": [ 11 ],
+            "vdd": [ 2 ],
+            "vpost": [ 14 ],
+            "vpre": [ 10 ],
+            "vss": [ 3 ]
+          }
+        },
+        "x9": {
+          "hide_name": 0,
+          "type": "current_limit",
+          "parameters": {
+          },
+          "attributes": {
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:122.19-127.6"
+          },
+          "port_directions": {
+            "i_sum": "input",
+            "ifwd": "output",
+            "vdd": "inout",
+            "vss": "inout"
+          },
+          "connections": {
+            "i_sum": [ 18 ],
+            "ifwd": [ 16 ],
+            "vdd": [ 2 ],
+            "vss": [ 3 ]
+          }
+        }
+      },
+      "netnames": {
+        "i_post1": {
+          "hide_name": 0,
+          "bits": [ 16 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:19.12-19.19"
+          }
+        },
+        "i_post2": {
+          "hide_name": 0,
+          "bits": [ 17 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:20.12-20.19"
+          }
+        },
+        "net7": {
+          "hide_name": 0,
+          "bits": [ 18 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:23.10-23.14"
+          }
+        },
+        "net8": {
+          "hide_name": 0,
+          "bits": [ 19 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:23.16-23.20"
+          }
+        },
+        "nvpost1": {
+          "hide_name": 0,
+          "bits": [ 13 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:15.12-15.19"
+          }
+        },
+        "nvpost2": {
+          "hide_name": 0,
+          "bits": [ 15 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:17.12-17.19"
+          }
+        },
+        "nvpre1": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:5.12-5.18"
+          }
+        },
+        "nvpre2": {
+          "hide_name": 0,
+          "bits": [ 7 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:8.12-8.18"
+          }
+        },
+        "nvpre3": {
+          "hide_name": 0,
+          "bits": [ 9 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:10.12-10.18"
+          }
+        },
+        "nvpre4": {
+          "hide_name": 0,
+          "bits": [ 11 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:12.12-12.18"
+          }
+        },
+        "vdd": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:2.12-2.15"
+          }
+        },
+        "vpost1": {
+          "hide_name": 0,
+          "bits": [ 12 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:14.12-14.18"
+          }
+        },
+        "vpost2": {
+          "hide_name": 0,
+          "bits": [ 14 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:16.12-16.18"
+          }
+        },
+        "vpre1": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:6.12-6.17"
+          }
+        },
+        "vpre2": {
+          "hide_name": 0,
+          "bits": [ 6 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:7.12-7.17"
+          }
+        },
+        "vpre3": {
+          "hide_name": 0,
+          "bits": [ 8 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:9.12-9.17"
+          }
+        },
+        "vpre4": {
+          "hide_name": 0,
+          "bits": [ 10 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:11.12-11.17"
+          }
+        },
+        "vss": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "/foss/designs/libs/snn_analog/macros/stdp_4x2_sm/stdp_4x2.v:3.12-3.15"
+          }
+        }
+      }
+    }
+  }
+}

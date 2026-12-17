@@ -1,0 +1,98 @@
+[
+  {
+   "pins": [
+      [
+        "vdd",
+        "vss",
+        "nvpost",
+        "vpost",
+        "vpre",
+        "nvpre",
+        "i_post"
+      ], [
+        "vdd",
+        "vss",
+        "nvpost",
+        "vpost",
+        "vpre",
+        "nvpre",
+        "i_post"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "vdd",
+        "vss",
+        "i_sum",
+        "ifwd"
+      ], [
+        "vdd",
+        "vss",
+        "i_sum",
+        "ifwd"
+      ]
+   ]
+  },
+  {
+   "name": [
+      "stdp_4x2",
+      "stdp_4x2"
+   ],
+   "devices": [
+       [
+         ["stdp", 8],
+         ["current_limit", 2 ]
+       ], [
+         ["stdp", 8 ],
+         ["current_limit", 2 ]
+       ]
+   ],
+   "nets": [
+    18,
+    18
+   ],
+   "badnets": [
+   ],
+   "badelements": [
+   ],
+   "pins": [
+      [
+        "i_post2",
+        "i_post1",
+        "vpre4",
+        "vpre3",
+        "vpre2",
+        "vpre1",
+        "nvpre4",
+        "nvpre3",
+        "nvpre2",
+        "nvpre1",
+        "nvpost2",
+        "nvpost1",
+        "vpost2",
+        "vpost1",
+        "vdd",
+        "vss"
+      ], [
+        "i_post2",
+        "i_post1",
+        "vpre4",
+        "vpre3",
+        "vpre2",
+        "vpre1",
+        "nvpre4",
+        "nvpre3",
+        "nvpre2",
+        "nvpre1",
+        "nvpost2",
+        "nvpost1",
+        "vpost2",
+        "vpost1",
+        "vdd",
+        "vss"
+      ]
+   ]
+  }
+]

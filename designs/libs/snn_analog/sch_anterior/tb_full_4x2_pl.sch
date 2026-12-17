@@ -137,25 +137,25 @@ C {launcher.sym} 260 -140 0 0 {name=h5
 descr="load waves"
 tclcommand="xschem raw_read $netlist_dir/tb_full_4x2_pl.raw tran"
 }
-C {full_4x2_pex.sym} 830 0 0 0 {name=x2
-spice_ignore=true}
-C {lab_pin.sym} 680 -70 0 0 {name=p4 sig_type=std_logic lab=Vin
-spice_ignore=true}
-C {lab_pin.sym} 680 -50 0 0 {name=p6 sig_type=std_logic lab=Vin_neg
-spice_ignore=true}
-C {vdd.sym} 980 -70 1 0 {name=l3 lab=VDD
-spice_ignore=true}
-C {gnd.sym} 980 -50 3 0 {name=l4 lab=0
-spice_ignore=true}
-C {lab_pin.sym} 980 -30 0 1 {name=p7 sig_type=std_logic lab=vpre1_pex
-spice_ignore=true}
-C {lab_pin.sym} 980 -10 0 1 {name=p8 sig_type=std_logic lab=vpre2_pex
-spice_ignore=true}
-C {lab_pin.sym} 980 50 0 1 {name=p9 sig_type=std_logic lab=vpost1_pex
-spice_ignore=true}
-C {lab_pin.sym} 980 70 0 1 {name=p10 sig_type=std_logic lab=vpost2_pex
-spice_ignore=true}
-C {lab_pin.sym} 980 10 0 1 {name=p11 sig_type=std_logic lab=vw11_pex
-spice_ignore=true}
-C {lab_pin.sym} 980 30 0 1 {name=p12 sig_type=std_logic lab=vw42_pex
-spice_ignore=true}
+C {full_4x2_pex.sym} 720 -10 0 0 {name=x2
+}
+C {lab_pin.sym} 570 -80 0 0 {name=p4 sig_type=std_logic lab=Vin
+}
+C {lab_pin.sym} 570 -60 0 0 {name=p6 sig_type=std_logic lab=Vin_neg
+}
+C {vdd.sym} 870 -80 1 0 {name=l3 lab=VDD
+}
+C {gnd.sym} 870 -60 3 0 {name=l4 lab=0
+}
+C {lab_pin.sym} 870 -40 0 1 {name=p7 sig_type=std_logic lab=vpre1_pex
+}
+C {lab_pin.sym} 870 -20 0 1 {name=p8 sig_type=std_logic lab=vpre2_pex
+}
+C {lab_pin.sym} 870 40 0 1 {name=p9 sig_type=std_logic lab=vpost1_pex
+}
+C {lab_pin.sym} 870 60 0 1 {name=p10 sig_type=std_logic lab=vpost2_pex
+}
+C {lab_pin.sym} 870 0 0 1 {name=p11 sig_type=std_logic lab=vw11_pex
+}
+C {lab_pin.sym} 870 20 0 1 {name=p12 sig_type=std_logic lab=vw42_pex
+}

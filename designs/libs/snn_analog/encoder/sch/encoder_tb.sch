@@ -29,8 +29,8 @@ node="vin_neg
 vin
 x1.a"}
 B 2 930 -450 1730 -50 {flags=graph
-y1=-7.7e-12
-y2=7.1e-08
+y1=-4.8e-13
+y2=2.9e-07
 ypos1=0
 ypos2=2
 divy=5
@@ -71,10 +71,17 @@ C {gnd.sym} 180 -740 0 0 {name=l7 lab=GND}
 C {lab_pin.sym} 180 -800 0 0 {name=p1 sig_type=std_logic lab=Vdd}
 C {lab_pin.sym} 180 -680 0 0 {name=p2 sig_type=std_logic lab=Vin}
 C {lab_pin.sym} 180 -560 0 0 {name=p3 sig_type=std_logic lab=Vin_neg}
-C {code_shown.sym} 580 -790 0 0 {name=spice only_toplevel=false value=".tran 0.1u 200u
+C {code_shown.sym} 540 -790 0 0 {name=spice only_toplevel=false value=".tran 0.1u 200u
 .control
  save all
  run
+ meas tran I_avg AVG i(v1) from=0u to=200u
+ meas tran I_peak MIN i(v1) from=0u to=200u
+
+ let P_avg = abs(I_avg) * 1.8
+ let P_peak = abs(I_peak) * 1.8
+ print P_avg P_peak
+
  write encoder_tb.raw
 .endc"}
 C {lab_pin.sym} 1110 -720 0 0 {name=p4 sig_type=std_logic lab=Vdd}
@@ -110,9 +117,8 @@ value=1k
 footprint=1206
 device=resistor
 m=1}
-C {scripts/sky130_models.tcl} 1170 -950 0 0 {}
 C {sky130_fd_pr/corner.sym} 400 -780 0 0 {name=CORNER only_toplevel=false corner=tt}
-C {devices/launcher.sym} 660 -560 0 0 {name=h17 
+C {devices/launcher.sym} 980 -870 0 0 {name=h17 
 descr="Load waves" 
 tclcommand="
 xschem raw_read $netlist_dir/[file tail [file rootname [xschem get current_name]]].raw tran

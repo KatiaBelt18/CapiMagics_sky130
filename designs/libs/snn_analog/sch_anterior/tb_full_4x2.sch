@@ -6,7 +6,7 @@ S {}
 F {}
 E {}
 B 2 -660 610 140 1010 {flags=graph
-y1=-0.032
+y1=-0.026
 y2=14
 ypos1=0
 ypos2=2
@@ -31,8 +31,8 @@ logx=0
 logy=0
 }
 B 2 160 610 960 1010 {flags=graph
-y1=-0.04
-y2=6.8
+y1=-0.048
+y2=6.7
 ypos1=0
 ypos2=2
 divy=5
@@ -53,9 +53,9 @@ unitx=1
 logx=0
 logy=0
 }
-B 2 -670 1210 130 1610 {flags=graph
-y1=2.2712363
-y2=2.3055961
+B 2 -670 1060 130 1460 {flags=graph
+y1=0.0017
+y2=0.043
 ypos1=0
 ypos2=2
 divy=5
@@ -72,18 +72,14 @@ dataset=-1
 unitx=1
 logx=0
 logy=0
-color="12 1 8 9 7 16 17 19"
+color="12 1 8 9"
 node="x1.vw11
-x1.vw12
 x1.vw21
-x1.vw22
 x1.vw31
-x1.vw32
-x1.vw41
-x1.vw42"}
-B 2 150 1210 950 1610 {flags=graph
-y1=1.913324
-y2=1.9476838
+x1.vw41"}
+B 2 150 1060 950 1460 {flags=graph
+y1=0.0017
+y2=0.043
 ypos1=0
 ypos2=2
 divy=5
@@ -100,14 +96,10 @@ dataset=-1
 unitx=1
 logx=0
 logy=0
-color="12 1 8 9 7 16 17 19"
-node="x1.vw11
-x1.vw12
-x1.vw21
+color="12 1 8 9"
+node="x1.vw12
 x1.vw22
-x1.vw31
 x1.vw32
-x1.vw41
 x1.vw42"}
 T {A current mirror is added to provide the voltage biases 
 needed for internal nodes in  the stdp array. 
@@ -126,15 +118,17 @@ T {The spikes of each of the neurons
 at the first layer. The encoder is set 
 to use population encoding, which is
 that not all the neurons respond equally 
-to the same input stimuli} -460 1010 0 0 0.4 0.4 {}
+to the same input stimuli} 1310 810 0 0 0.4 0.4 {}
 T {The spikes of each of the neurons
 at the output layer. The synapses 
 provide enough input current for 
-each of the postsynaptic neurons} 410 1010 0 0 0.4 0.4 {}
+each of the postsynaptic neurons} 1330 980 0 0 0.4 0.4 {}
+T {a)} -270 1020 0 0 0.4 0.4 {}
 T {The synaptic weights connected to the
-first postsynaptic neuron. } -460 1630 0 0 0.4 0.4 {}
-T {The synaptic weights connected to the
-second postsynaptic neuron. } 320 1620 0 0 0.4 0.4 {}
+second postsynaptic neuron. } 1330 1330 0 0 0.4 0.4 {}
+T {b)} 610 1020 0 0 0.4 0.4 {}
+T {c)} -270 1470 0 0 0.4 0.4 {}
+T {d)} 580 1480 0 0 0.4 0.4 {}
 N -20 40 -20 130 {lab=vpre3}
 N -20 40 90 40 {lab=vpre3}
 N -10 60 90 60 {lab=nvpre3}
@@ -383,16 +377,17 @@ C {lab_pin.sym} 810 -150 0 0 {name=p17 sig_type=std_logic lab=vpost1}
 C {lab_pin.sym} 820 -140 0 1 {name=p18 sig_type=std_logic lab=nvpost1}
 C {lab_pin.sym} 840 100 0 0 {name=p19 sig_type=std_logic lab=vpost2}
 C {lab_pin.sym} 850 110 0 1 {name=p20 sig_type=std_logic lab=nvpost2}
-C {code_shown.sym} 100 -500 0 0 {name=s1 only_toplevel=false value="
+C {code_shown.sym} -30 -510 0 0 {name=s1 only_toplevel=false value="
 .tran 1n 200u
-.save all
+.save x1.vw11, x1.vw12, x1.vw21, x1.vw22, x1.vw31, x1.vw32, x1.vw41, x1.vw42, vpre1, vpre2, vpre3, vpre4, vpost1, vpost2
 .control
+ 	option klu
 	run
-	write tb_full_4x2.raw
+	write /foss/designs/libs/snn_analog/simulaciones/tb_full_4x2.raw
 .endc 
 
 "}
-C {devices/code_shown.sym} 450 -500 0 0 {name=MODELS only_toplevel=true
+C {devices/code_shown.sym} -70 -730 0 0 {name=MODELS only_toplevel=true
 format="tcleval( @value )"
 value="
 .include $::180MCU_MODELS/design.ngspice
